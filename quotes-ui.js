@@ -184,7 +184,7 @@
     else (again||close).focus({preventScroll:true});
     dlg.scrollTop=0;
   }
-  const detail=$('.q-detail');if(detail){const actions=$('.q-actions',detail),replyLink=$('.q-reply-link',detail);if(actions&&replyLink){actions.before(replyLink);if(replyLink.pathname.endsWith('/changed-my-mind.html'))replyLink.hash='long';}}
+  const detail=$('.q-detail');if(detail){const actions=$('.q-actions',detail),replyLink=$('.q-reply-link',detail);if(actions&&replyLink){actions.before(replyLink);if(Object.keys(replies).some(slug=>replyLink.pathname.endsWith('/'+slug+'.html'))&&!replyLink.hash)replyLink.hash='long';}}
   const disposeDetail=detail && controls($('.q-actions',detail),detail.dataset.card,$('.q-words',detail).textContent);
   window.addEventListener('pagehide',e=>{
     if(e.persisted)return;
