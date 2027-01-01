@@ -101,6 +101,7 @@
     const canvas=document.createElement('canvas');compose(canvas,img,{id,text,format});
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Image export failed')),'image/jpeg',.91));
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='atheist-adam-'+id+'-'+format+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    return blob;
   }
   return {sizes,photoPath,compose,download};
 });
