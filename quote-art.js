@@ -95,13 +95,26 @@
     }
     return fonts;
   }
-  async function download(id,text,format){
+  async function renderBlob(id,text,format){
     await ensureFonts();
     const img=new Image();img.src=photoPath(id);await new Promise((resolve,reject)=>{if(img.complete&&img.naturalWidth)resolve();else{img.onload=resolve;img.onerror=()=>reject(new Error('Portrait image not available'))}});
     const canvas=document.createElement('canvas');compose(canvas,img,{id,text,format});
-    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Image export failed')),'image/jpeg',.91));
-    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='atheist-adam-'+id+'-'+format+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Image export failed')),'image/jpeg',.91));
+  }
+  // Keep the original entry point for previously cached quote controls.
+  async function download(id,text,format){
+    const blob=await renderBlob(id,text,format);
+    const a=document.createElement('a'),url=URL.createObjectURL(blob);
+    try{
+      a.href=url;
+      a.download='atheist-adam-'+id+'-'+format+'.jpg';
+      document.body.append(a);
+      a.click();
+    }finally{
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }
     return blob;
   }
-  return {sizes,photoPath,compose,download};
+  return {sizes,photoPath,compose,renderBlob,download};
 });
