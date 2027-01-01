@@ -8,7 +8,7 @@
   const ink='#0c0a09',paper='#fff7e7',gold='#ffd733';
   const sizes=Object.freeze({portrait:[1080,1350],square:[1080,1080],landscape:[1200,630]});
   const photos=['/img/home.webp','/img/meet.webp','/img/slide.webp'];
-  const photoPath=id=>id==='generated'?photos[0]:photos[(Number(id)-1)%photos.length];
+  const photoPath=id=>id==='generated'||id==='sample'?photos[0]:photos[(Number(id)-1)%photos.length];
   const font=(size)=>'900 '+size+'px "AA Condensed"';
   function wrap(ctx,words,width){
     // Minimise raggedness; penalise an unnecessarily lonely final word.
@@ -52,7 +52,7 @@
     ctx.fillRect(x,y+size*2.37,size*3.2,Math.max(4,size*.065));
   }
   function compose(canvas,img,{id,text,format='portrait'}){
-    if((id!=='generated'&&!/^[0-9]{3}$/.test(String(id)))||typeof text!=='string'||!text.trim())throw new Error('Invalid quote');
+    if((id!=='generated'&&id!=='sample'&&!/^[0-9]{3}$/.test(String(id)))||typeof text!=='string'||!text.trim())throw new Error('Invalid quote');
     if(!Object.prototype.hasOwnProperty.call(sizes,format))throw new Error('Unknown format');
     const [w,h]=sizes[format];canvas.width=w;canvas.height=h;
     const ctx=canvas.getContext('2d');ctx.fillStyle=ink;ctx.fillRect(0,0,w,h);ctx.textAlign='left';ctx.textBaseline='alphabetic';
@@ -79,7 +79,7 @@
     fitted.lines.forEach((line,i)=>{ctx.fillStyle=i===fitted.lines.length-1?gold:paper;ctx.fillText(line,x,start+i*fitted.step)});
     const footY=h-(format==='landscape'?35:56);
     ctx.font='600 '+(format==='landscape'?27:38)+'px "AA Body"';ctx.fillStyle=paper;ctx.fillText('atheistadam.com',x,footY);
-    ctx.font=font(format==='landscape'?32:41);ctx.fillStyle=gold;ctx.textAlign='right';ctx.fillText(id==='generated'?'AI-generated':'#'+id,w-x,footY);ctx.textAlign='left';
+    ctx.font=font(format==='landscape'?32:41);ctx.fillStyle=gold;ctx.textAlign='right';ctx.fillText(id==='sample'?'Sample preview':id==='generated'?'AI-generated':'#'+id,w-x,footY);ctx.textAlign='left';
     const maxLine=Math.max(...fitted.lines.map(line=>{ctx.font=font(fitted.size);return ctx.measureText(line).width}));
     if(maxLine>width+0.5 || start+(fitted.lines.length-1)*fitted.step>h-90)throw Error('Layout bounds failed');
     return {format,width:w,height:h,font:fitted.size,lines:fitted.lines,maxLine,available:width};
