@@ -1,0 +1,59 @@
+<!doctype html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create a response card | Atheist Adam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0a09;color:#fff7e7;font:18px/1.5 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:32px 20px 70px}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1;margin:.3em 0}a{color:#ffd733}label{display:block;font-weight:700;margin:1.5em 0 .4em}
+  textarea{width:100%;min-height:120px;padding:14px;border:1px solid #8d8063;border-radius:8px;background:#1c1917;color:inherit;font:inherit}button,.download{display:inline-block;border:0;border-radius:8px;padding:13px 18px;margin:12px 10px 0 0;background:#ffd733;color:#0c0a09;font:700 1rem system-ui;cursor:pointer}
+  button:disabled{opacity:.5;cursor:not-allowed}img{display:block;width:min(100%,420px);height:auto;margin:18px 0;border-radius:8px}small{color:#d1c8b2}#result{margin-top:2em;border-top:1px solid #6b604c}
+  </style>
+  </head>
+  <body>
+  <main>
+  <p><a href="start.html">Back to Start</a> · PROTOTYPE</p>
+  <h1>Ask a question. Create a card.</h1>
+  <p>Your question inspires a new AI-created response in the spirit of the archive. It is not a published Adam quotation.</p>
+  <form id="question-form">
+  <label for="question">What would you like to ask?</label>
+  <textarea id="question" maxlength="300" required placeholder="Ask about a claim or argument"></textarea>
+  <p><small>When connected, your question will be sent to an AI provider. Please leave out private information.</small></p>
+  <button id="create" disabled>Generate response</button>
+  </form>
+  <p id="status" role="status">AI service is not connected in this prototype.</p>
+  <button id="sample" type="button">Preview a sample card</button>
+  <section id="result" hidden>
+  <h2 id="result-label"></h2>
+  <p id="line"></p>
+  <img id="card" alt="">
+  <a id="download" class="download" download="ai-response-card.jpg">Download card</a>
+  </section>
+  </main>
+  <script src="quote-art.js"></script>
+  <script>
+  const API_URL = '';
+  const form=document.getElementById('question-form'), question=document.getElementById('question'), create=document.getElementById('create'), sample=document.getElementById('sample'), status=document.getElementById('status'), result=document.getElementById('result'), line=document.getElementById('line'), label=document.getElementById('result-label'), card=document.getElementById('card'), download=document.getElementById('download');
+  let imageURL;
+  async function showCard(words, isSample) { const blob=await AAQuoteArt.renderBlob('generated', words, 'portrait'); const next=URL.createObjectURL(blob); if(imageURL) URL.revokeObjectURL(imageURL); imageURL=next; card.src=next; card.alt=(isSample?'Sample preview: ':'AI-created response: ')+words; download.href=next; line.textContent=words; label.textContent=isSample?'Sample preview (not a response)':'AI-created response'; result.hidden=false; }
+  sample.addEventListener('click',async()=>{ sample.disabled=true; status.textContent='Rendering sample...'; try { await showCard('SAMPLE PREVIEW: A question is not a threat to truth. It is a test of it.',true); status.textContent='Sample only; no AI service was called.'; } catch(e) { status.textContent='Could not render the sample card.'; } finally { sample.disabled=false; } });
+  if(API_URL){create.disabled=false;status.textContent='Ready to create an AI response.';}
+  form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!API_URL)return;
+  const q=question.value.trim();
+  if(!q){status.textContent='Please enter a question.';question.focus();return;}
+  create.disabled=true;sample.disabled=true;result.hidden=true;status.textContent='Creating response...';
+  try {
+  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+  if(!response.ok)throw new Error('Request failed');
+  const data=await response.json();
+  if(typeof data.text!=='string'||!data.text.trim()||data.text.length>280)throw new Error('Invalid response');
+    await showCard(data.text.trim(),false);status.textContent='Response ready to share.';
+  } catch(e) {status.textContent='Could not create a response. Please try again.';}
+finally {create.disabled=false;sample.disabled=false;}
+});
+</script>
+  </body>
+  </html> 
