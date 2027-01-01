@@ -5,7 +5,7 @@ const all=(s,p=document)=>[...p.querySelectorAll(s)];
 const root='https://atheistadam.com/';
 const top=[5,4,15,21,24,26,27,32,35,38,43,45,48,50,54,57,63,67,68,74,75,85,88,101,104,110,121,126,132,138,149,164,165,170,184,195,197,202,210,214,223,236,237,248,260,282,286,303,354,480].map(n=>String(n).padStart(3,'0'));
 let archive;
-const load=()=>archive||(archive=fetch('/search-index.json').then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json()}));
+const load=()=>archive||(archive=fetch('/search-index.json?v=5').then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json()}));
 function el(name,cls,text){const a=document.createElement(name);if(cls)a.className=cls;if(text)a.textContent=text;return a}
 function link(text,url,cls){const a=el('a',cls,text);a.href=url;return a}
 function status(text,near){let p=near?.parentElement?.querySelector('.aa-copy-status');if(!p){p=el('p','aa-copy-status');p.setAttribute('role','status');near?.parentElement?.append(p)}p.textContent=text}
@@ -45,6 +45,16 @@ function quoteOn(data,date){
 }
 const daily=$('#aa-daily-text');
 if(daily)load().then(data=>{const q=quoteOn(data,utcToday());if(q){daily.textContent=q.title;$('#aa-daily-link').href='/'+q.url}}).catch(()=>{});
+const dailyMeme=$('#daily-meme');
+if(dailyMeme)load().then(items=>{
+ const memes=items.filter(x=>x.kind==='Meme').sort((a,b)=>a.url.localeCompare(b.url,'en'));
+ const day=Math.floor((Date.parse(utcToday()+'T00:00:00Z')-epoch)/dayMs);
+ if(day<0||!memes.length)return;
+ const x=memes[day%memes.length];
+ dailyMeme.href='/'+x.url;$('h3',dailyMeme).textContent=x.title;
+ $('p',dailyMeme).textContent=x.topic+' · '+x.date;
+}).catch(()=>{});
+all('[data-print]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>window.print())});
 const dailyForm=$('#aa-daily-archive-form');
 if(dailyForm){const input=$('#aa-archive-date'),list=$('#aa-archive-list'),report=$('#aa-archive-status');input.max=utcToday();
  const param=new URL(location.href).searchParams.get('date');
@@ -66,7 +76,7 @@ const q=$('.q-detail');
 if(q){load().then(data=>{const current=data.find(x=>x.kind==='Quote'&&x.id===q.dataset.card);if(!current)return;const related=data.filter(x=>x.kind==='Quote'&&x.topic===current.topic&&x.id!==current.id).sort((a,b)=>Math.abs(Number(a.id)-Number(current.id))-Math.abs(Number(b.id)-Number(current.id))).slice(0,3);const s=el('section','aa-related');s.append(el('h2',null,'More on '+current.topic.toLowerCase()));const ul=el('ul','aa-list');ul.append(...related.map(result));s.append(ul);q.append(s)}).catch(()=>{});}
 // Existing quote pages share this script via a small loader; their static share previews remain intact.
 const foot=$('footer.bottom');
-if(foot&&!$('.aa-footer-links',foot)){const nav=el('nav','aa-footer-links bound');nav.setAttribute('aria-label','Site information');for(const [t,u]of [['Start here','start.html'],['Search','search.html'],['Round-up','round-up.html'],['Corrections','corrections.html'],['Contact','contact.html'],['Privacy','privacy.html'],['Media & reuse','media.html'],['RSS','feed.xml'],['House rules','index.html#rules']])nav.append(link(t,'/'+u));foot.append(nav)}
+if(foot&&!$('.aa-footer-links',foot)){const nav=el('nav','aa-footer-links bound');nav.setAttribute('aria-label','Site information');for(const [t,u]of [['Start here','start.html'],['Pocket guide','pocket.html'],['Beer mats','beer-mats.html'],['Search','search.html'],['Round-up','round-up.html'],['Corrections','corrections.html'],['Contact','contact.html'],['Privacy','privacy.html'],['Media & reuse','media.html'],['RSS','feed.xml'],['House rules','index.html#rules']])nav.append(link(t,'/'+u));foot.append(nav)}
 const nav=$('#navigation');
 if(nav){const article=all('a',nav).find(a=>a.textContent.trim()==='Read');if(article)article.textContent='Articles';const rules=all('a',nav).find(a=>a.textContent.trim()==='House rules');if(rules){rules.textContent='Start here';rules.href='/start.html'}}
 const follow=$('.mast .follow');if(follow&&follow.href.includes('facebook.com')){follow.textContent='Get the round-up';follow.href='/round-up.html';follow.classList.add('aa-nav-digest')}
