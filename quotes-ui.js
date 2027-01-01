@@ -229,6 +229,7 @@
     for(const [k,v] of [['find',search.value.trim()],['topic',topic.value],['show',limit>step?limit:'']]){
       if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
     }
+    document.querySelectorAll('.aa-quote-choices a').forEach((a,i)=>{const target=new URL(url.href);if(i===0)target.searchParams.set('pick','top');else target.searchParams.delete('pick');target.searchParams.delete('show');a.href=target.href;});
     try{history.replaceState(history.state,'',url.href)}catch{}
   }
   function hydrate({el,n,t}){
@@ -274,5 +275,5 @@
   search.addEventListener('input',onFilter);topic.addEventListener('change',onFilter);
   reset.onclick=()=>{search.value='';topic.value='';onFilter();search.focus()};
   random.onclick=()=>shuffle();random.setAttribute('aria-haspopup','dialog');
-  data.forEach(x=>x.el.hidden=true);draw();filter.hidden=false;
+  data.forEach(x=>x.el.hidden=true);draw();filter.hidden=false;remember();
 })();
