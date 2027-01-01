@@ -160,3 +160,13 @@ summary{cursor:pointer;color:var(--yellow);font:600 18px/1.35 var(--sans);paddin
 .find-now #archive-all:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:var(--yellow);text-decoration:underline;text-underline-offset:4px}
 
 .find-now #archive-hits a,.find-now #archive-all{scroll-margin-block:100px 12px}
+
+/* Keep field edges visible against dark panels and keep keyboard focus distinct. */
+.aa-search input,.aa-search select,#aa-tip textarea,.aa-sort-label select,.aa-archive-form input,
+.q-field:not(:focus-within),.q-cat:not(:focus-within),
+.aa-secondary:where(:not(:hover,:focus-visible)){border-color:#897d6d}
+.aa-search input::placeholder{color:#d1c7b9;opacity:1}
+#play #clue summary,#play .compareBox summary{min-height:44px}
+@media(max-width:660px){
+ .aa-quote-choices+.q-note a,.aa-archive-list a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+}
