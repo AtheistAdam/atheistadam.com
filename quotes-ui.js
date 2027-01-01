@@ -49,11 +49,17 @@
   function loadArt(){
     if(window.AAQuoteArt)return Promise.resolve(window.AAQuoteArt);
     if(!artLoader)artLoader=new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.src='/quote-art.js?v=2';
+      const script=document.createElement('script');script.src='/quote-art.js?v=05a';
       script.onload=()=>window.AAQuoteArt?resolve(window.AAQuoteArt):reject(Error('Card maker unavailable'));
       script.onerror=()=>{script.remove();reject(Error('Card maker unavailable'))};document.head.append(script);
     }).catch(e=>{artLoader=null;throw e});
     return artLoader;
+  }
+  let previewUrl,previewNode;
+  function clearPreview(){
+    if(previewUrl)URL.revokeObjectURL(previewUrl);
+    previewNode?.remove();
+    previewNode=previewUrl=undefined;
   }
   function controls(target,n,text){
     const status=node('div','q-status');status.setAttribute('role','status');
@@ -63,32 +69,27 @@
     const fb=link('Share on Facebook','q-soft','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'fb');
     fb.target='_blank';fb.rel='noopener noreferrer';
     const native=typeof navigator.share==='function';
-    let blob;
-    const getFile=()=>{
-      if(!native || !navigator.canShare || location.protocol==='file:')return Promise.resolve(null);
-      if(!blob)blob=fetch(img,{credentials:'same-origin'}).then(r=>{
-        if(!r.ok)throw Error('Missing image');return r.blob();
-      }).then(b=>b.type==='image/jpeg'?new File([b],filename,{type:'image/jpeg'}):null).catch(()=>null);
-      return blob;
-    };
-    const share=button('Share image','solid','send',async()=>{
-      status.textContent='';
-      if(share.disabled)return;share.disabled=true;
-      try{
-        const file=await getFile();
-        if(file&&navigator.canShare({files:[file]})){
-          await navigator.share({files:[file],title});return;
-        }
-        await navigator.share({title,url});
-      }catch(err){
+    // Keep the native sheet on the original click, even when file preparation is slow.
+    let payload={title,url};
+    const share=button('Share link','solid','send',async()=>{
+      if(share.disabled)return;
+      share.disabled=true;status.textContent='';
+      try{await navigator.share(payload)}
+      catch(err){
         if(err?.name!=='AbortError')status.textContent='Sharing is unavailable here. Download the image or copy its link.';
       }finally{share.disabled=false}
     });
-    if(native){
-      getFile().then(file=>{
-        let ok=false;try{ok=file&&navigator.canShare({files:[file]})}catch{}
-        if(!ok)share.lastChild.textContent='Share link';
-      });
+    if(native && navigator.canShare && location.protocol!=='file:'){
+      fetch(img,{credentials:'same-origin'}).then(r=>{
+        if(!r.ok)throw Error('Missing image');
+        return r.blob();
+      }).then(blob=>{
+        if(blob.type!=='image/jpeg')return;
+        const files=[new File([blob],filename,{type:'image/jpeg'})];
+        if(!navigator.canShare({files,title}))return;
+        payload={title,files};
+        share.lastChild.textContent='Share image';
+      }).catch(()=>{}); // Link sharing and all manual downloads remain available.
     }
     const copyText=button('Copy quote','q-soft','copy',()=>copy(text,'Quote',status));
     const copyLink=button('Copy link','q-soft','link',()=>copy(url,'Link',status));
@@ -101,10 +102,25 @@
     const help=node('p','q-note','Other image sizes');formats.append(help);
     for(const [format,label] of [['square','Download square'],['landscape','Download landscape']]){
       const b=button(label,'q-soft','save',async()=>{
-        if(b.disabled)return;b.disabled=true;status.textContent='Preparing '+format+' image…';
-        try{const art=await loadArt();await art.download(n,text,format);status.textContent='Download started.'}
+        if(b.disabled)return;
+        const buttons=[...formats.querySelectorAll('button')];
+        buttons.forEach(x=>x.disabled=true);clearPreview();
+        status.textContent='Preparing '+format+' image…';
+        try{
+          const art=await loadArt(),blob=await art.download(n,text,format);
+          if(!target.isConnected || target.closest('dialog:not([open])'))return;
+          status.textContent='Download requested.';
+          if(blob){
+            clearPreview();
+            previewUrl=URL.createObjectURL(blob);
+            previewNode=link('Open '+format+' image','q-soft q-span',previewUrl);
+            previewNode.target='_blank';previewNode.rel='noopener noreferrer';
+            status.textContent='If the download didn’t start, open the image and save it.';
+            formats.append(previewNode);
+          }
+        }
         catch{status.textContent='Could not make that image. Download the portrait instead.'}
-        finally{b.disabled=false}
+        finally{buttons.forEach(x=>x.disabled=false)}
       });
       formats.append(b);
     }
@@ -115,11 +131,12 @@
     if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal){
       location.assign('q/'+n+'.html');return;
     }
+    clearPreview();
     if(!dlg){
       dlg=node('dialog','q-dialog');dlg.setAttribute('aria-labelledby','q-dialog-title');
       document.body.append(dlg);
       dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-      dlg.addEventListener('close',()=>document.documentElement.classList.remove('q-modal'));
+      dlg.addEventListener('close',()=>{clearPreview();document.documentElement.classList.remove('q-modal')});
     }
     const wrap=node('div','q-pop');
     const close=button('','q-x','close',()=>dlg.close());close.setAttribute('aria-label','Close quote');
