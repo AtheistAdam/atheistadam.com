@@ -438,7 +438,7 @@ select:focus-visible,input:focus-visible{outline:3px solid #8fb6ff;outline-offse
 <p id="backupMessage" role="status"></p>
 <div id="backupOptions" hidden><button type="button" id="mergeGame">Add missing hands</button><button type="button" id="cancelMerge">Cancel</button></div>
 </details>
-<p class="savehint" id="sessionWarning" hidden>Practice and challenges start fresh on reload. Your main results stay separate.</p><p class="savehint" id="savehint">Main game progress stays in this browser. Clearing site data removes it.</p>
+<p class="savehint" id="sessionWarning" hidden>Practice and challenges start fresh on reload. Your main results stay separate.</p><p class="savehint" id="savehint" role="status">Main game progress stays in this browser. Clearing site data removes it.</p>
 </div></section>
 <dialog id="shelf" aria-labelledby="shelfTitle">
 <div class="shead"><h2 id="shelfTitle">Find a hand</h2><button id="done" type="button" aria-label="Close hand finder">×</button></div>
@@ -1114,13 +1114,24 @@ const stats=(list,a)=>{
 };
 const metric=s=>[s.nread?s.agree+'/'+s.nread+' agreed':'',s.nfact?s.fact+'/'+s.nfact+' solved':''].filter(Boolean).join(' · ');
 let i=0,answers={},mode='rounds',session=null,report=null,cardToken=0,revision=false,reviewQueue=null,tryAnswer=null;
-let savedIndex=0;
+let savedIndex=0,storedGame=null;
 const book=()=>session?session.p:answers;
 function unavailable(){$('savehint').textContent='Saving is off here. Progress lasts until you close or reload this page.'}
 function save(){
- try{localStorage.setItem(key,JSON.stringify({i:savedIndex,p:answers,review:reviewQueue}))}catch{unavailable()}
+ try{
+  const current=localStorage.getItem(key);
+  // Moving to another hand is harmless. Never replace a different set of saved picks.
+  if(current!==storedGame&&(current===null||JSON.stringify(JSON.parse(current)?.p||{})!==JSON.stringify(JSON.parse(storedGame)?.p||{}))){
+   $('savehint').textContent='The saved game changed in another tab. This tab has stopped saving. Download your progress here before reloading, then restore the file to add any missing picks.';
+   return
+  }
+  const next=JSON.stringify({i:savedIndex,p:answers,review:reviewQueue});
+  localStorage.setItem(key,next);storedGame=next
+ }catch{unavailable()}
 }
-function readStore(k){try{return JSON.parse(localStorage.getItem(k))}catch{unavailable();return null}}
+function readStore(k){
+ try{const raw=localStorage.getItem(k);if(k===key)storedGame=raw;return JSON.parse(raw)}catch{unavailable();return null}
+}
 function loadProgress(){
  for(const k of [key,'drunkBouncer.500.v2','drunkBouncer.500.v1','drunkBouncer']){
   const st=readStore(k);
@@ -1182,7 +1193,7 @@ function drawSeats(h){
  const count=explicit||tableSizes[id]||(id>=401&&id<=420?Number(({Three:3,Four:4,Five:5})[h.set.split(' ')[0]]):id>=427&&id<=440?2:0);
  const pos=h.seat.split(' · ')[0],seat=pos==='Early'?'UTG':pos==='Middle'?([43,52,92,345,349,360].includes(id)?'LJ':'MP'):count===2&&pos.startsWith('Button')?'D/S':Object.keys(seatNames).find(k=>seatNames[k]===pos);
  const late={4:['CO'],5:['HJ','CO'],6:['UTG','HJ','CO'],7:['UTG','LJ','HJ','CO'],8:['UTG','MP','LJ','HJ','CO'],9:['UTG','+1','MP','LJ','HJ','CO']};
- const ring=count===2?['D/S','BB']:['BTN','SB','BB',...(partial?(seat==='CO'?['CO']:[]):late[count||9]||[])];
+ const ring=count===2?['D/S','BB']:['BTN','SB','BB',...(partial?(seat==='CO'||knownStacks[id]?.CO!=null?['CO']:[]):late[count||9]||[])];
  if(id===44)ring[3]='UTG';
  const known=knownStacks[id]||{},map=$('seatMap'),key=$('seatKey');
  const desc=[],centre=make('div','stack','Your stack');
@@ -1227,7 +1238,7 @@ function reviewFrom(n,ids){
  const at=ids.indexOf(n);
  reviewQueue=[...ids.slice(at+1),...ids.slice(0,at)];go(n,true)
 }
-function endReview(){reviewQueue=null;save();show(false);openShelf('different')}
+function endReview(){reviewQueue=null;save();show(false);openShelf('different',false,true)}
 function show(focus=true){
  const h=H[i], a=book(), street=({0:'Before the flop',3:'Flop',4:'Turn',5:'River'})[h.bd.length];
  $('desk').hidden=false;$('outcome').hidden=true;$('outcome').replaceChildren();
@@ -1349,8 +1360,8 @@ function list(){
  if(!rows.length)rows.push(make('p','',filtered?'No matches. Clear the filters or try a hand number from 1 to 500.':mode==='different'?'No missed puzzles or different decisions yet.':mode==='played'?'Make your first pick to start a review.':'All 500 played. Choose a round for your result.'));
  $('list').replaceChildren(...rows)
 }
-function openShelf(nextMode='rounds',find=false){
- const k=stats(nums,answers);mode=nextMode;clearFilters();
+function openShelf(nextMode='rounds',find=false,keepFilters=false){
+ const k=stats(nums,answers);mode=nextMode;if(!keepFilters)clearFilters();
  $('stats').textContent=k.total+' of 500 played'+(k.total?' · '+metric(k):'');
  list();$('shelf').showModal();$('sbody').scrollTop=0;
  (find?$('filter'):$('done')).focus({preventScroll:true})
