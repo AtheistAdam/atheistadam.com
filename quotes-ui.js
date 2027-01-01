@@ -170,7 +170,7 @@
     const imgLink=link('','q-photo',localImage(n));imgLink.append(portrait(n,text));
     const col=node('div','q-side');
     const title=node('h2','q-pop-title','Quote #'+n);title.id='q-dialog-title';
-    const acts=node('div','q-actions');disposeDialog=controls(acts,n,text);
+    const acts=node('div','q-actions');disposeDialog=controls(acts,n,text);$('details',acts).open=true;
     const bottom=node('div','q-popfoot');
     bottom.append(link('Open quote page →','q-view','q/'+n+'.html'));
     let again;
