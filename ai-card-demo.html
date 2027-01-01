@@ -55,6 +55,8 @@ h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1;margin:.3em 0}a{color:#ffd733}
     script.onerror=()=>{cs.textContent='Verification unavailable.';};
     document.head.appendChild(script); status.textContent='Complete verification to create a response.';
   }
+      question.addEventListener('input',()=>{if(!result.hidden){result.hidden=true;status.textContent='Question changed; previous card hidden.';}});
+
     
   form.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -62,7 +64,8 @@ h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1;margin:.3em 0}a{color:#ffd733}
   const q=question.value.trim();
   if(!q){status.textContent='Please enter a question.';question.focus();return;}
   const once=token; token=''; busy=true;
-    create.disabled=true;sample.disabled=true;result.hidden=true;status.textContent='Creating response...';
+    create.disabled=true;sample.disabled=true;question.disabled=true;result.hidden=true;status.textContent='Creating response...';
+
   try {
   const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,token:once})});
   if(!response.ok)throw new Error('Request failed');
@@ -70,7 +73,8 @@ h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1;margin:.3em 0}a{color:#ffd733}
   if(typeof data.text!=='string'||!data.text.trim()||data.text.length>280)throw new Error('Invalid response');
     await showCard(data.text.trim(),false);status.textContent='Response ready to share.';
   } catch(e) {status.textContent='Could not create a response. Please try again.';}
-finally {busy=false; create.disabled=true; sample.disabled=false; if(widgetId!==null){try{document.getElementById('challenge-status').textContent='Complete verification again.';window.turnstile.reset(widgetId);}catch(e){status.textContent='Verification unavailable. Reload to try again.';}}}
+finally {busy=false; question.disabled=false; create.disabled=true; sample.disabled=false; if(widgetId!==null){try{document.getElementById('challenge-status').textContent='Complete verification again.';window.turnstile.reset(widgetId);}catch(e){status.textContent='Verification unavailable. Reload to try again.';}}}
+
 });
 </script>
   </body>
