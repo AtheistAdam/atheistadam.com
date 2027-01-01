@@ -28,7 +28,65 @@
  .mat-picker .mat-item,.mat-picker .mat-face,.mat-picker .mat-face img{display:block;width:82mm;height:82mm;max-width:none;margin:0;padding:0;outline:none!important;box-shadow:none!important;border:none;break-inside:avoid}
  .mat-picker .print-brand{display:block;color:#000;text-align:center;font:700 10pt/1.2 Arial,sans-serif;margin:2mm auto 0}
 }
-</style><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:image" content="https://atheistadam.com/img/home-share.jpg"></head><body><a class="skip" href="#content">Skip to content</a><header class="mast"><div class="bound mast-in"><a class="wordmark" href="index.html" aria-label="Atheist Adam home">ATHEIST <i>ADAM</i></a><nav id="navigation" aria-label="Main"><a href="replies.html">Replies</a><a href="quotes.html">Quotes</a><a href="memes.html">Memes</a><a href="read.html">Articles</a><a href="poker.html">Poker</a><a href="start.html">Start here</a></nav><a class="follow aa-nav-digest" href="/round-up.html" aria-label="Get the round-up">Round-up</a><button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header><main id="content"><section class="bound aa-page mat-picker"><div class="print-head"><p class="kicker">Free printable · A4</p><h1>Six arguments.<br><em>One round.</em></h1><p class="aa-lead">Beer mats for people who put their drink down to make a point. Print on A4 at actual size, cut round each mat and stick it on spare cardboard.</p><div class="aa-actions"><button type="button" class="solid" data-print hidden>Print or save as PDF</button><a class="aa-secondary" href="/pocket.html">Get the pocket guide →</a></div><p class="mat-note">Pick a mat to share. Facebook opens with the link. Threads adds the line from the mat. You review the post first. Some apps may preview the whole set.</p></div><div class="mat-sheet">
+/* Two-sided debate deck; the existing artwork and A4 print sheet are unchanged. */
+.tw-section{margin:clamp(38px,7vw,88px) 0 24px;padding-top:clamp(24px,5vw,52px);border-top:1px solid #ffffff25;scroll-margin-top:100px}
+.tw-intro{max-width:68ch;margin:0 0 28px}
+.tw-intro h2{font-size:clamp(34px,6vw,64px);line-height:1.06;margin:8px 0 16px;overflow-wrap:anywhere}
+.tw-intro>p:not(.kicker){font:400 18px/1.55 var(--sans,system-ui);color:#e8ded0}
+.tw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.tw-card{min-width:0;padding:20px;border:1px solid #ffffff25;border-radius:18px;background:#211810;scroll-margin-top:100px;box-shadow:0 12px 30px #0003}
+.tw-card:target{outline:3px dashed #ffda27;outline-offset:4px}
+.tw-card h3{font-size:clamp(22px,2.8vw,32px);line-height:1.12;margin:0 0 5px;overflow-wrap:anywhere}
+.tw-topic{font:700 13px/1.3 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#e4bc62;margin:0 0 16px}
+.tw-deck{display:grid;gap:10px;perspective:1400px}
+.tw-face{box-sizing:border-box;padding:24px;border-radius:13px;border:1px solid #b99a68;overflow-wrap:anywhere;font:400 17px/1.5 var(--sans,system-ui)}
+.tw-front{background:#f1dfbd;color:#261b10;box-shadow:inset 0 0 0 4px #f1dfbd,inset 0 0 0 5px #b99a68}
+.tw-back{background:#312215;color:#f6ead5;box-shadow:inset 0 0 0 4px #312215,inset 0 0 0 5px #917145}
+.tw-face p{margin:0 0 13px}
+.tw-face p:last-child{margin-bottom:0}
+.tw-face .tw-label{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:inherit;border-bottom:1px solid currentColor;padding-bottom:10px}
+.tw-face .tw-face-claim{display:none}
+.tw-face .tw-detail,.tw-face .tw-test,.tw-face .tw-method,.tw-sources{font-size:15px;line-height:1.45}
+.tw-face .tw-test strong{display:block;margin-bottom:4px}
+.tw-sources{margin:0;padding-left:1.2em}
+.tw-sources a{color:#ffe19d;text-decoration:underline;text-underline-offset:3px}
+.tw-card.tw-ready .tw-deck{gap:0;transform-style:preserve-3d}
+.tw-card.tw-ready .tw-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .46s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tw-card.tw-ready .tw-front{transform:rotateY(0deg)}
+.tw-card.tw-ready .tw-back{transform:rotateY(180deg)}
+.tw-card.tw-ready.tw-flipped .tw-front{transform:rotateY(-180deg)}
+.tw-card.tw-ready.tw-flipped .tw-back{transform:rotateY(0deg)}
+.tw-face[aria-hidden="true"]{pointer-events:none}
+.tw-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tw-actions button{flex:1 1 150px;min-height:48px;box-sizing:border-box;white-space:normal;line-height:1.25;text-align:center;justify-content:center}
+.tw-actions .tw-full{flex:1 1 100%;padding:8px 0 0;color:#ffda27;text-decoration:underline;text-underline-offset:3px;font:600 16px/1.4 var(--sans,system-ui);overflow-wrap:anywhere}
+.tw-copy-field{box-sizing:border-box;width:100%;margin:12px 0 0;padding:10px;font:400 16px/1.4 var(--sans,system-ui);border-radius:7px;background:#fff8ed;color:#1a120c}
+.tw-status{font:500 15px/1.45 var(--sans,system-ui);color:#f3e4ce;margin:8px 0 0}
+.tw-status:empty{margin:0}
+@media screen and (max-width:720px){.tw-grid{grid-template-columns:1fr;gap:16px}.tw-card{padding:14px}.tw-face{padding:19px}.tw-section{scroll-margin-top:80px}}
+@media (prefers-reduced-motion:reduce){.tw-card.tw-ready .tw-face{transform:none!important;transition:none!important;backface-visibility:visible}.tw-card.tw-ready .tw-face[aria-hidden="true"]{visibility:hidden}}
+@media print {
+  .tw-section{display:none!important}
+  body.tw-print-mode .mat-picker>.mat-sheet,body.tw-print-mode .mat-picker>.print-brand{display:none!important}
+  body.tw-print-mode .tw-section{display:block!important;background:#fff!important;color:#111!important;padding:0!important;margin:0!important;border:0!important}
+  body.tw-print-mode .tw-intro{display:block!important;margin:0 0 5mm;max-width:none}
+  body.tw-print-mode .tw-intro .kicker,body.tw-print-mode .tw-intro>p:not(.kicker),body.tw-print-mode .tw-intro .aa-actions,body.tw-print-mode .tw-intro noscript{display:none!important}
+  body.tw-print-mode .tw-intro h2{font:700 17pt/1.15 Arial,sans-serif;color:#111;margin:0}
+  body.tw-print-mode .tw-intro h2::after{content:" · atheistadam.com/beer-mats.html";font:400 9pt Arial,sans-serif}
+  body.tw-print-mode .tw-grid{display:block!important}
+  body.tw-print-mode .tw-card{display:block!important;padding:0!important;border:0!important;margin:0 0 4mm!important;break-inside:avoid;box-shadow:none;background:#fff}
+  body.tw-print-mode .tw-card>h3,body.tw-print-mode .tw-topic,body.tw-print-mode .tw-actions,body.tw-print-mode .tw-copy-field,body.tw-print-mode .tw-status{display:none!important}
+  body.tw-print-mode .tw-deck{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2mm!important;perspective:none!important;transform:none!important}
+  body.tw-print-mode .tw-face{display:block!important;visibility:visible!important;grid-area:auto!important;transform:none!important;box-shadow:none!important;background:#fff!important;color:#111!important;border:1px dashed #777;padding:4mm;font:400 10.5pt/1.3 Arial,sans-serif;border-radius:0}
+  body.tw-print-mode .tw-face .tw-face-claim{display:block;font-weight:700}
+  body.tw-print-mode .tw-face .tw-label{font-size:9pt;padding:0 0 2mm;letter-spacing:.03em}
+  body.tw-print-mode .tw-face p{margin:0 0 2mm}
+  body.tw-print-mode .tw-face .tw-detail,body.tw-print-mode .tw-face .tw-test,body.tw-print-mode .tw-face .tw-method,body.tw-print-mode .tw-sources{font-size:9.5pt;line-height:1.3}
+  body.tw-print-mode .tw-sources a{color:#111;text-decoration:underline}
+  body.tw-print-mode .tw-back::after{content:"Full reply and evidence: " attr(data-print-url);display:block;font:400 8pt/1.3 Arial,sans-serif;margin-top:2mm;overflow-wrap:anywhere}
+}
+
+</style><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:image" content="https://atheistadam.com/img/home-share.jpg"></head><body><a class="skip" href="#content">Skip to content</a><header class="mast"><div class="bound mast-in"><a class="wordmark" href="index.html" aria-label="Atheist Adam home">ATHEIST <i>ADAM</i></a><nav id="navigation" aria-label="Main"><a href="replies.html">Replies</a><a href="quotes.html">Quotes</a><a href="memes.html">Memes</a><a href="read.html">Articles</a><a href="poker.html">Poker</a><a href="start.html">Start here</a></nav><a class="follow aa-nav-digest" href="/round-up.html" aria-label="Get the round-up">Round-up</a><button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header><main id="content"><section class="bound aa-page mat-picker"><div class="print-head"><p class="kicker">Free printable · A4</p><h1>Six arguments.<br><em>One round.</em></h1><p class="aa-lead">Beer mats for people who put their drink down to make a point. Print on A4 at actual size, cut round each mat and stick it on spare cardboard.</p><div class="aa-actions"><button type="button" class="solid" data-print hidden>Print or save as PDF</button><a class="aa-secondary" href="/pocket.html">Get the pocket guide →</a><a class="aa-secondary" href="#two-sided">Try the two-sided debate deck ↓</a></div><p class="mat-note">Pick a mat to share. Facebook opens with the link. Threads adds the line from the mat. You review the post first. Some apps may preview the whole set.</p></div><div class="mat-sheet">
 <figure class="mat-item" id="mat-01" tabindex="-1" aria-labelledby="mat-01-name">
  <a class="mat-face" href="img/mat-01.webp" aria-label="Open full-size mat 01. Church of No Zeus. Sundays off."><img src="img/mat-01.webp" alt="Church of No Zeus. Sundays off." width="700" height="700"></a>
  <figcaption class="mat-caption">
@@ -118,7 +176,264 @@
   <input class="mat-url" type="text" aria-label="Direct link to beer mat 06" value="https://atheistadam.com/beer-mats.html#mat-06" readonly hidden>
   <noscript><p><a href="https://atheistadam.com/beer-mats.html#mat-06">Direct link to mat 06</a></p></noscript>
  </figcaption>
-</figure></div><p class="print-brand">ATHEIST ADAM · atheistadam.com/beer-mats.html</p><p class="print-foot">Want a professionally printed set? <a href="/contact.html">Tell Adam which design you’d use.</a> This is a free download. No orders are being taken.</p></section></main><footer class="bottom"><div class="bound"><div><a class="wordmark" href="index.html" aria-label="Atheist Adam home">ATHEIST <i>ADAM</i></a><span>Adam Jones &nbsp;·&nbsp; Australia</span></div><nav aria-label="Social links"><a href="https://www.facebook.com/AtheistAdam">Facebook</a><a href="https://www.threads.com/@atheistadam">Threads</a><a href="https://bsky.app/profile/atheistadam.bsky.social">Bluesky</a><a href="https://www.instagram.com/atheistadam">Instagram</a><a href="https://www.youtube.com/@AtheistAdam">YouTube</a><a href="https://www.tiktok.com/@atheistadam">TikTok</a><a href="https://www.reddit.com/user/AtheistAdam2/">Reddit</a><a href="https://www.linkedin.com/in/atheistadamjones/">LinkedIn</a><a href="https://bio.link/atheistadam">All my links</a></nav></div><nav class="aa-footer-links bound" aria-label="Site information"><a href="/start.html">Start here</a><a href="/search.html">Search</a><a href="/round-up.html">Round-up</a><a href="/corrections.html">Corrections</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/media.html">Media &amp; reuse</a><a href="/feed.xml">RSS</a><a href="/index.html#rules">House rules</a></nav></footer><script>
+</figure></div><p class="print-brand">ATHEIST ADAM · atheistadam.com/beer-mats.html</p><p class="print-foot">Want a professionally printed set? <a href="/contact.html">Tell Adam which design you’d use.</a> This is a free download. No orders are being taken.</p><section class="tw-section" id="two-sided" aria-labelledby="tw-heading">
+  <div class="tw-intro">
+    <p class="kicker">The pub debate deck · Free</p>
+    <h2 id="tw-heading">Two sides. <em>One standard.</em></h2>
+    <p>Before you knock down an argument, give it its strongest fair reading. Then turn the mat over and check the evidence. A good argument survives both sides.</p>
+    <div class="aa-actions"><a class="solid" href="/two-sided-beer-mats.pdf" download>Download the free PDF</a><button type="button" class="aa-secondary" id="tw-print" hidden>Print both sides</button><a href="/receipts.html" class="aa-secondary">Browse all 100 claims</a></div>
+    <noscript><p>Both sides are shown below. Select the text to copy it. The original one-sided artwork print sheet remains available above.</p></noscript>
+  </div>
+  <div class="tw-grid"><article class="tw-card" id="debate-climate-always-changed" aria-labelledby="debate-climate-always-changed-title">
+  <h3 id="debate-climate-always-changed-title">“The climate has always changed.”</h3>
+  <p class="tw-topic">Climate</p>
+  <div class="tw-deck" id="debate-climate-always-changed-faces">
+    <div class="tw-face tw-front" data-side="A">
+      <p class="tw-label">Side A · The steel-man</p>
+      <p class="tw-face-claim">“The climate has always changed.”</p>
+      <p>Earth&#x27;s climate has changed naturally throughout its history.</p>
+      <p class="tw-detail">The existence of natural causes can make human causation seem unnecessary, even when the two are not mutually exclusive.</p>
+    </div>
+    <div class="tw-face tw-back" data-side="B">
+      <p class="tw-label">Side B · The receipt</p>
+      <p class="tw-face-claim">“The climate has always changed.”</p>
+      <p>It has. So scientists tested whether natural causes, including changes in the Sun and volcanic activity, could explain the warming we’ve measured. Run the models with those alone and they miss it. Include human influences and the warming shows up.</p>
+      <p class="tw-test"><strong>What would change the answer?</strong> A quantified alternative driver that better explains the observed warming and its other physical fingerprints would merit attention. Past natural warming alone doesn&#x27;t provide that explanation.</p>
+      <ul class="tw-sources"><li><a href="https://science.org.au/our-focus/science-everyone/science-climate-change/3-are-human-activities-causing-climate-change">Australian Academy of Science · See figure 3.5</a></li></ul>
+    </div>
+  </div>
+  <div class="tw-actions">
+    <button type="button" class="aa-secondary tw-flip" data-tw-flip aria-controls="debate-climate-always-changed-faces" hidden>Flip to the receipt</button>
+    <button type="button" class="solid tw-copy" data-tw-copy hidden>Copy both sides</button>
+    <a class="tw-full" href="/climate-always-changed.html">Read the full reply and evidence →</a>
+  </div>
+  <textarea class="tw-copy-field" rows="7" aria-label="Both sides of “The climate has always changed.”" readonly hidden>“The climate has always changed.”
+
+SIDE A · THE STEEL-MAN
+Earth&#x27;s climate has changed naturally throughout its history.
+The existence of natural causes can make human causation seem unnecessary, even when the two are not mutually exclusive.
+
+SIDE B · THE RECEIPT
+It has. So scientists tested whether natural causes, including changes in the Sun and volcanic activity, could explain the warming we’ve measured. Run the models with those alone and they miss it. Include human influences and the warming shows up.
+
+What would change the answer?
+A quantified alternative driver that better explains the observed warming and its other physical fingerprints would merit attention. Past natural warming alone doesn&#x27;t provide that explanation.
+
+Evidence:
+Australian Academy of Science · See figure 3.5: https://science.org.au/our-focus/science-everyone/science-climate-change/3-are-human-activities-causing-climate-change
+
+Full reply: https://atheistadam.com/climate-always-changed.html
+Two-sided mat: https://atheistadam.com/beer-mats.html#debate-climate-always-changed</textarea>
+  <p class="tw-status" role="status" aria-atomic="true"></p>
+</article>
+<article class="tw-card" id="debate-evolution-just-a-theory" aria-labelledby="debate-evolution-just-a-theory-title">
+  <h3 id="debate-evolution-just-a-theory-title">“Evolution is just a theory.”</h3>
+  <p class="tw-topic">Evolution</p>
+  <div class="tw-deck" id="debate-evolution-just-a-theory-faces">
+    <div class="tw-face tw-front" data-side="A">
+      <p class="tw-label">Side A · The steel-man</p>
+      <p class="tw-face-claim">“Evolution is just a theory.”</p>
+      <p>Scientific explanations remain open to testing and revision.</p>
+      <p class="tw-detail">The ordinary meaning of theory (a hunch) gets substituted for its scientific meaning.</p>
+    </div>
+    <div class="tw-face tw-back" data-side="B">
+      <p class="tw-label">Side B · The receipt</p>
+      <p class="tw-face-claim">“Evolution is just a theory.”</p>
+      <p>A scientific theory is a tested explanatory framework, not a guess waiting to become a fact. Evolution explains patterns across genetics, fossils and anatomy. The label &#x27;theory&#x27; tells you what it does, not how flimsy it is.</p>
+      <p class="tw-test"><strong>What would change the answer?</strong> A competing explanation would need to account for the many independent lines of biological evidence and make testable predictions that perform better.</p>
+      <ul class="tw-sources"><li><a href="https://www.nationalacademies.org/read/5787/chapter/6">National Academies · Teaching About Evolution and the Nature of Science</a></li></ul>
+    </div>
+  </div>
+  <div class="tw-actions">
+    <button type="button" class="aa-secondary tw-flip" data-tw-flip aria-controls="debate-evolution-just-a-theory-faces" hidden>Flip to the receipt</button>
+    <button type="button" class="solid tw-copy" data-tw-copy hidden>Copy both sides</button>
+    <a class="tw-full" href="/evolution-just-a-theory.html">Read the full reply and evidence →</a>
+  </div>
+  <textarea class="tw-copy-field" rows="7" aria-label="Both sides of “Evolution is just a theory.”" readonly hidden>“Evolution is just a theory.”
+
+SIDE A · THE STEEL-MAN
+Scientific explanations remain open to testing and revision.
+The ordinary meaning of theory (a hunch) gets substituted for its scientific meaning.
+
+SIDE B · THE RECEIPT
+A scientific theory is a tested explanatory framework, not a guess waiting to become a fact. Evolution explains patterns across genetics, fossils and anatomy. The label &#x27;theory&#x27; tells you what it does, not how flimsy it is.
+
+What would change the answer?
+A competing explanation would need to account for the many independent lines of biological evidence and make testable predictions that perform better.
+
+Evidence:
+National Academies · Teaching About Evolution and the Nature of Science: https://www.nationalacademies.org/read/5787/chapter/6
+
+Full reply: https://atheistadam.com/evolution-just-a-theory.html
+Two-sided mat: https://atheistadam.com/beer-mats.html#debate-evolution-just-a-theory</textarea>
+  <p class="tw-status" role="status" aria-atomic="true"></p>
+</article>
+<article class="tw-card" id="debate-ai-cited-it-so-it-must-be-true" aria-labelledby="debate-ai-cited-it-so-it-must-be-true-title">
+  <h3 id="debate-ai-cited-it-so-it-must-be-true-title">“The AI gave me a citation, so the claim checks out.”</h3>
+  <p class="tw-topic">AI literacy</p>
+  <div class="tw-deck" id="debate-ai-cited-it-so-it-must-be-true-faces">
+    <div class="tw-face tw-front" data-side="A">
+      <p class="tw-label">Side A · The steel-man</p>
+      <p class="tw-face-claim">“The AI gave me a citation, so the claim checks out.”</p>
+      <p>AI can help discover and organise sources, and citations are a useful starting point.</p>
+      <p class="tw-detail">Fluent text with a formal-looking citation borrows the appearance of scholarly authority.</p>
+    </div>
+    <div class="tw-face tw-back" data-side="B">
+      <p class="tw-label">Side B · The receipt</p>
+      <p class="tw-face-claim">“The AI gave me a citation, so the claim checks out.”</p>
+      <p>Generative AI can produce confident but incorrect information. A citation is not proof until the source exists, supports the particular claim and is read in context. Use the AI to help find the evidence, not to replace it.</p>
+      <p class="tw-test"><strong>What would change the answer?</strong> Open the real publication, confirm its authors and findings, and check independent evidence. A validated citation is worth more than a long bibliography nobody has opened.</p>
+      <ul class="tw-sources"><li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST · Generative AI risk management profile, confabulation risk</a></li></ul>
+    </div>
+  </div>
+  <div class="tw-actions">
+    <button type="button" class="aa-secondary tw-flip" data-tw-flip aria-controls="debate-ai-cited-it-so-it-must-be-true-faces" hidden>Flip to the receipt</button>
+    <button type="button" class="solid tw-copy" data-tw-copy hidden>Copy both sides</button>
+    <a class="tw-full" href="/ai-cited-it-so-it-must-be-true.html">Read the full reply and evidence →</a>
+  </div>
+  <textarea class="tw-copy-field" rows="7" aria-label="Both sides of “The AI gave me a citation, so the claim checks out.”" readonly hidden>“The AI gave me a citation, so the claim checks out.”
+
+SIDE A · THE STEEL-MAN
+AI can help discover and organise sources, and citations are a useful starting point.
+Fluent text with a formal-looking citation borrows the appearance of scholarly authority.
+
+SIDE B · THE RECEIPT
+Generative AI can produce confident but incorrect information. A citation is not proof until the source exists, supports the particular claim and is read in context. Use the AI to help find the evidence, not to replace it.
+
+What would change the answer?
+Open the real publication, confirm its authors and findings, and check independent evidence. A validated citation is worth more than a long bibliography nobody has opened.
+
+Evidence:
+NIST · Generative AI risk management profile, confabulation risk: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+
+Full reply: https://atheistadam.com/ai-cited-it-so-it-must-be-true.html
+Two-sided mat: https://atheistadam.com/beer-mats.html#debate-ai-cited-it-so-it-must-be-true</textarea>
+  <p class="tw-status" role="status" aria-atomic="true"></p>
+</article>
+<article class="tw-card" id="debate-morals-without-god" aria-labelledby="debate-morals-without-god-title">
+  <h3 id="debate-morals-without-god-title">“Without God, what stops you stealing?”</h3>
+  <p class="tw-topic">Religion</p>
+  <div class="tw-deck" id="debate-morals-without-god-faces">
+    <div class="tw-face tw-front" data-side="A">
+      <p class="tw-label">Side A · The steel-man</p>
+      <p class="tw-face-claim">“Without God, what stops you stealing?”</p>
+      <p>Religious belief can be a meaningful source of moral motivation for a believer.</p>
+      <p class="tw-detail">It is easy to mistake the source of our own moral motivation for the only possible source of anyone&#x27;s.</p>
+    </div>
+    <div class="tw-face tw-back" data-side="B">
+      <p class="tw-label">Side B · The receipt</p>
+      <p class="tw-face-claim">“Without God, what stops you stealing?”</p>
+      <p>Suppose you found a wallet with a week’s pay in it and somehow knew for certain there was no God. I reckon you’d still give it back. Whoever lost it still has to pay the rent. That’s where my morality starts.</p>
+      <p class="tw-test"><strong>What would change the answer?</strong> Distinguish why someone behaves morally from what makes an action right. A claim that no nonbeliever can act morally would need evidence, not a definition that rules them out.</p>
+      <p class="tw-method">Reasoning exercise, not an external citation.</p>
+    </div>
+  </div>
+  <div class="tw-actions">
+    <button type="button" class="aa-secondary tw-flip" data-tw-flip aria-controls="debate-morals-without-god-faces" hidden>Flip to the receipt</button>
+    <button type="button" class="solid tw-copy" data-tw-copy hidden>Copy both sides</button>
+    <a class="tw-full" href="/morals-without-god.html">Read the full reply and evidence →</a>
+  </div>
+  <textarea class="tw-copy-field" rows="7" aria-label="Both sides of “Without God, what stops you stealing?”" readonly hidden>“Without God, what stops you stealing?”
+
+SIDE A · THE STEEL-MAN
+Religious belief can be a meaningful source of moral motivation for a believer.
+It is easy to mistake the source of our own moral motivation for the only possible source of anyone&#x27;s.
+
+SIDE B · THE RECEIPT
+Suppose you found a wallet with a week’s pay in it and somehow knew for certain there was no God. I reckon you’d still give it back. Whoever lost it still has to pay the rent. That’s where my morality starts.
+
+What would change the answer?
+Distinguish why someone behaves morally from what makes an action right. A claim that no nonbeliever can act morally would need evidence, not a definition that rules them out.
+
+Reasoning exercise, not an external citation.
+
+Full reply: https://atheistadam.com/morals-without-god.html
+Two-sided mat: https://atheistadam.com/beer-mats.html#debate-morals-without-god</textarea>
+  <p class="tw-status" role="status" aria-atomic="true"></p>
+</article>
+<article class="tw-card" id="debate-everyone-shared-it" aria-labelledby="debate-everyone-shared-it-title">
+  <h3 id="debate-everyone-shared-it-title">“It’s everywhere. They can’t all be wrong.”</h3>
+  <p class="tw-topic">Media literacy</p>
+  <div class="tw-deck" id="debate-everyone-shared-it-faces">
+    <div class="tw-face tw-front" data-side="A">
+      <p class="tw-label">Side A · The steel-man</p>
+      <p class="tw-face-claim">“It’s everywhere. They can’t all be wrong.”</p>
+      <p>Independent agreement can strengthen confidence in a claim. Widespread coverage may alert us to something worth checking.</p>
+      <p class="tw-detail">Repeated versions of the same story feel like separate confirmations, even when they all originate from one post.</p>
+    </div>
+    <div class="tw-face tw-back" data-side="B">
+      <p class="tw-label">Side B · The receipt</p>
+      <p class="tw-face-claim">“It’s everywhere. They can’t all be wrong.”</p>
+      <p>Follow the links back. If every article leads to the same bloke’s screenshot, we’ve got one source and a very successful distribution network. I’d like to see the original, including whatever got cropped off the top and bottom.</p>
+      <p class="tw-test"><strong>What would change the answer?</strong> Count independent evidence rather than reposts. An original recording, document or independently corroborated observation could change the answer.</p>
+      <p class="tw-method">Reasoning exercise, not an external citation.</p>
+    </div>
+  </div>
+  <div class="tw-actions">
+    <button type="button" class="aa-secondary tw-flip" data-tw-flip aria-controls="debate-everyone-shared-it-faces" hidden>Flip to the receipt</button>
+    <button type="button" class="solid tw-copy" data-tw-copy hidden>Copy both sides</button>
+    <a class="tw-full" href="/everyone-shared-it.html">Read the full reply and evidence →</a>
+  </div>
+  <textarea class="tw-copy-field" rows="7" aria-label="Both sides of “It’s everywhere. They can’t all be wrong.”" readonly hidden>“It’s everywhere. They can’t all be wrong.”
+
+SIDE A · THE STEEL-MAN
+Independent agreement can strengthen confidence in a claim. Widespread coverage may alert us to something worth checking.
+Repeated versions of the same story feel like separate confirmations, even when they all originate from one post.
+
+SIDE B · THE RECEIPT
+Follow the links back. If every article leads to the same bloke’s screenshot, we’ve got one source and a very successful distribution network. I’d like to see the original, including whatever got cropped off the top and bottom.
+
+What would change the answer?
+Count independent evidence rather than reposts. An original recording, document or independently corroborated observation could change the answer.
+
+Reasoning exercise, not an external citation.
+
+Full reply: https://atheistadam.com/everyone-shared-it.html
+Two-sided mat: https://atheistadam.com/beer-mats.html#debate-everyone-shared-it</textarea>
+  <p class="tw-status" role="status" aria-atomic="true"></p>
+</article>
+<article class="tw-card" id="debate-changed-my-mind" aria-labelledby="debate-changed-my-mind-title">
+  <h3 id="debate-changed-my-mind-title">“You’ve changed your mind.”</h3>
+  <p class="tw-topic">Scepticism</p>
+  <div class="tw-deck" id="debate-changed-my-mind-faces">
+    <div class="tw-face tw-front" data-side="A">
+      <p class="tw-label">Side A · The steel-man</p>
+      <p class="tw-face-claim">“You’ve changed your mind.”</p>
+      <p>A changed position is worth examining; sometimes it reflects new evidence, sometimes inconsistency.</p>
+      <p class="tw-detail">Public debates often reward loyalty and punish reversal, so admitting a mistake can be mistaken for losing.</p>
+    </div>
+    <div class="tw-face tw-back" data-side="B">
+      <p class="tw-label">Side B · The receipt</p>
+      <p class="tw-face-claim">“You’ve changed your mind.”</p>
+      <p>I did. If you took the trouble to show me where I went wrong, I owe you a thank you. And if I said it in public, the people who heard me say it deserve to hear the correction too.</p>
+      <p class="tw-test"><strong>What would change the answer?</strong> Ask whether the new position better fits the evidence. Correct a public mistake visibly rather than defending it for the sake of consistency.</p>
+      <p class="tw-method">Reasoning exercise, not an external citation.</p>
+    </div>
+  </div>
+  <div class="tw-actions">
+    <button type="button" class="aa-secondary tw-flip" data-tw-flip aria-controls="debate-changed-my-mind-faces" hidden>Flip to the receipt</button>
+    <button type="button" class="solid tw-copy" data-tw-copy hidden>Copy both sides</button>
+    <a class="tw-full" href="/changed-my-mind.html">Read the full reply and evidence →</a>
+  </div>
+  <textarea class="tw-copy-field" rows="7" aria-label="Both sides of “You’ve changed your mind.”" readonly hidden>“You’ve changed your mind.”
+
+SIDE A · THE STEEL-MAN
+A changed position is worth examining; sometimes it reflects new evidence, sometimes inconsistency.
+Public debates often reward loyalty and punish reversal, so admitting a mistake can be mistaken for losing.
+
+SIDE B · THE RECEIPT
+I did. If you took the trouble to show me where I went wrong, I owe you a thank you. And if I said it in public, the people who heard me say it deserve to hear the correction too.
+
+What would change the answer?
+Ask whether the new position better fits the evidence. Correct a public mistake visibly rather than defending it for the sake of consistency.
+
+Reasoning exercise, not an external citation.
+
+Full reply: https://atheistadam.com/changed-my-mind.html
+Two-sided mat: https://atheistadam.com/beer-mats.html#debate-changed-my-mind</textarea>
+  <p class="tw-status" role="status" aria-atomic="true"></p>
+</article></div>
+</section></section></main><footer class="bottom"><div class="bound"><div><a class="wordmark" href="index.html" aria-label="Atheist Adam home">ATHEIST <i>ADAM</i></a><span>Adam Jones &nbsp;·&nbsp; Australia</span></div><nav aria-label="Social links"><a href="https://www.facebook.com/AtheistAdam">Facebook</a><a href="https://www.threads.com/@atheistadam">Threads</a><a href="https://bsky.app/profile/atheistadam.bsky.social">Bluesky</a><a href="https://www.instagram.com/atheistadam">Instagram</a><a href="https://www.youtube.com/@AtheistAdam">YouTube</a><a href="https://www.tiktok.com/@atheistadam">TikTok</a><a href="https://www.reddit.com/user/AtheistAdam2/">Reddit</a><a href="https://www.linkedin.com/in/atheistadamjones/">LinkedIn</a><a href="https://bio.link/atheistadam">All my links</a></nav></div><nav class="aa-footer-links bound" aria-label="Site information"><a href="/start.html">Start here</a><a href="/search.html">Search</a><a href="/round-up.html">Round-up</a><a href="/corrections.html">Corrections</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/media.html">Media &amp; reuse</a><a href="/feed.xml">RSS</a><a href="/index.html#rules">House rules</a></nav></footer><script>
 (() => {
  'use strict';
  const printButton=document.querySelector('[data-print]');
@@ -158,4 +473,54 @@
   });
  }
 })();
+</script><script>
+(() => {
+  'use strict';
+  const deck = document.getElementById('two-sided');
+  if (!deck) return;
+  for (const card of deck.querySelectorAll('.tw-card')) {
+    const front = card.querySelector('.tw-front'), back = card.querySelector('.tw-back');
+    const flip = card.querySelector('[data-tw-flip]'), copy = card.querySelector('[data-tw-copy]');
+    const field = card.querySelector('.tw-copy-field'), status = card.querySelector('.tw-status');
+    const full = card.querySelector('.tw-full');
+    const setSide = (showBack) => {
+      card.classList.toggle('tw-flipped', showBack);
+      front.inert = showBack;
+      back.inert = !showBack;
+      front.setAttribute('aria-hidden', String(showBack));
+      back.setAttribute('aria-hidden', String(!showBack));
+      flip.textContent = showBack ? 'Flip to the steel-man' : 'Flip to the receipt';
+      status.textContent = showBack ? 'Side B: the receipt.' : 'Side A: the steel-man.';
+    };
+    back.dataset.printUrl = 'atheistadam.com' + full.getAttribute('href');
+    card.classList.add('tw-ready');
+    setSide(false);
+    status.textContent = '';
+    flip.hidden = false; copy.hidden = false;
+    flip.addEventListener('click', () => setSide(!card.classList.contains('tw-flipped')));
+    copy.addEventListener('click', async () => {
+      if (copy.disabled) return;
+      copy.disabled = true; field.hidden = true; status.textContent = '';
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = 'Both sides and links copied.';
+      } catch {
+        field.hidden = false; field.focus(); field.select();
+        status.textContent = 'Both sides are selected. Use your device’s Copy command.';
+      } finally { copy.disabled = false; }
+    });
+  }
+  const print = document.getElementById('tw-print');
+  if (print && typeof window.print === 'function') {
+    print.hidden = false;
+    window.addEventListener('afterprint', () => document.body.classList.remove('tw-print-mode'));
+    print.addEventListener('click', () => {
+      document.body.classList.add('tw-print-mode');
+      try { window.print(); }
+      catch { document.body.classList.remove('tw-print-mode'); }
+    });
+  }
+})();
+
 </script></body></html>
