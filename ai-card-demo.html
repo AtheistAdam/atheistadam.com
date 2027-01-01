@@ -20,7 +20,8 @@ h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1;margin:.3em 0}a{color:#ffd733}
   <label for="question">What would you like to ask?</label>
   <textarea id="question" maxlength="300" required placeholder="Ask about a claim or argument"></textarea>
   <p><small>When connected, your question will be sent to an AI provider. Please leave out private information.</small></p>
-  <button id="create" disabled>Generate response</button>
+  <div id="challenge"></div><p id="challenge-status" role="status" hidden></p>
+    <button id="create" disabled>Generate response</button>
   </form>
   <p id="status" role="status">AI service is not connected in this prototype.</p>
   <button id="sample" type="button">Preview a sample card</button>
@@ -33,26 +34,43 @@ h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1;margin:.3em 0}a{color:#ffd733}
   </main>
   <script src="quote-art.js"></script>
   <script>
-  const API_URL = '';
+  const API_URL = '', TURNSTILE_SITE_KEY = '';
   const form=document.getElementById('question-form'), question=document.getElementById('question'), create=document.getElementById('create'), sample=document.getElementById('sample'), status=document.getElementById('status'), result=document.getElementById('result'), line=document.getElementById('line'), label=document.getElementById('result-label'), card=document.getElementById('card'), download=document.getElementById('download');
-  let imageURL;
+  let imageURL, token='', widgetId=null, busy=false;
   async function showCard(words, isSample) { const blob=await AAQuoteArt.renderBlob(isSample?'sample':'generated', words, 'portrait'); const next=URL.createObjectURL(blob); if(imageURL) URL.revokeObjectURL(imageURL); imageURL=next; card.src=next; card.alt=(isSample?'Sample preview: ':'AI-created response: ')+words; download.href=next; line.textContent=words; label.textContent=isSample?'Sample preview (not a response)':'AI-created response'; result.hidden=false; }
   sample.addEventListener('click',async()=>{ sample.disabled=true; status.textContent='Rendering sample...'; try { await showCard('SAMPLE PREVIEW: A question is not a threat to truth. It is a test of it.',true); status.textContent='Sample only; no AI service was called.'; } catch(e) { status.textContent='Could not render the sample card.'; } finally { sample.disabled=false; } });
-  if(API_URL){create.disabled=false;status.textContent='Ready to create an AI response.';}
+  if(API_URL && TURNSTILE_SITE_KEY){
+    const cs=document.getElementById('challenge-status'); cs.hidden=false; cs.textContent='Loading verification...';
+    const script=document.createElement('script'); script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onload=()=>{
+      try{
+        widgetId=window.turnstile.render('#challenge',{
+          sitekey:TURNSTILE_SITE_KEY, action:'ai-card',
+          callback:t=>{token=t;cs.textContent='Verification complete.';if(!busy)create.disabled=false;},
+          'expired-callback':()=>{token='';create.disabled=true;cs.textContent='Verification expired.';},
+          'error-callback':()=>{token='';create.disabled=true;cs.textContent='Verification unavailable.';}
+        });
+      }catch(e){cs.textContent='Verification unavailable.';}
+    };
+    script.onerror=()=>{cs.textContent='Verification unavailable.';};
+    document.head.appendChild(script); status.textContent='Complete verification to create a response.';
+  }
+    
   form.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!API_URL)return;
+  if(!API_URL||!token||busy)return;
   const q=question.value.trim();
   if(!q){status.textContent='Please enter a question.';question.focus();return;}
-  create.disabled=true;sample.disabled=true;result.hidden=true;status.textContent='Creating response...';
+  const once=token; token=''; busy=true;
+    create.disabled=true;sample.disabled=true;result.hidden=true;status.textContent='Creating response...';
   try {
-  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,token:once})});
   if(!response.ok)throw new Error('Request failed');
   const data=await response.json();
   if(typeof data.text!=='string'||!data.text.trim()||data.text.length>280)throw new Error('Invalid response');
     await showCard(data.text.trim(),false);status.textContent='Response ready to share.';
   } catch(e) {status.textContent='Could not create a response. Please try again.';}
-finally {create.disabled=false;sample.disabled=false;}
+finally {busy=false; create.disabled=true; sample.disabled=false; if(widgetId!==null){try{document.getElementById('challenge-status').textContent='Complete verification again.';window.turnstile.reset(widgetId);}catch(e){status.textContent='Verification unavailable. Reload to try again.';}}}
 });
 </script>
   </body>
