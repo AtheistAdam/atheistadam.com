@@ -170,3 +170,7 @@ summary{cursor:pointer;color:var(--yellow);font:600 18px/1.35 var(--sans);paddin
 @media(max-width:660px){
  .aa-quote-choices+.q-note a,.aa-archive-list a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
 }
+
+/* The reply and meme galleries wrap each search field in its clickable label. */
+main .tools > label:not(:focus-within),main .mb-controls > label:not(:focus-within){border-color:#897d6d}
+main .tools > label input::placeholder,main .mb-controls > label input::placeholder{color:#d1c7b9;opacity:1}
