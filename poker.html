@@ -322,6 +322,39 @@ body:has(#sharePanel[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 #play #t,#play .receipt h2,.rowname{overflow-wrap:anywhere}
 @media(max-width:360px){#play .receipt h2{font-size:37px}}
+/* Hand finder, position chart and local progress */
+#play details.seatView{margin:5px 0 0}
+#play .seatView summary,#play .secondLook summary{color:var(--y);min-height:44px;font:600 17px/1.4 var(--sans);padding:10px 0;cursor:pointer}
+#play .seatView figure{display:grid;grid-template-columns:minmax(255px,1.15fr) 1fr;align-items:center;gap:10px 24px;margin:10px 0 26px}
+#play .seatView figcaption,#play .secondLook p,#backups p,#finderHelp,#matches{font:400 17px/1.45 var(--sans);color:#e4efe9;margin:6px 0}
+#play .seatView figcaption strong{font-weight:600;color:var(--w);display:block;margin-bottom:6px}
+#play .seatView .ring{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,430px);margin:auto;min-height:248px;aspect-ratio:1.5}
+.ring:before{position:absolute;content:"";inset:8%;border-radius:50%;background:radial-gradient(ellipse,#1e533e,#0e3025);border:3px solid #7fa58e;box-shadow:0 0 0 6px #061f18,inset 0 0 0 3px #0e3025,inset 0 0 0 4px #639b7b;z-index:-1}
+.ring .chair{position:absolute;transform:translate(-50%,-50%);background:#07231c;border:1px solid #83aa97;min-width:38px;padding:4px 5px;border-radius:7px;font:600 15px/1.12 var(--sans);text-align:center}
+.ring .mine{background:var(--y);color:var(--k);border-color:#fff6ba;box-shadow:0 0 0 3px #122915}
+.ring .chair small{font:600 14px/1.2 var(--sans);display:block}
+.ring .stack{text-align:center;font:600 15px/1.25 var(--sans)}
+.ring .stack b{display:block;color:var(--y);font:800 clamp(29px,4vw,40px)/1.04 var(--heavy)}
+#play .secondLook{border-left:3px solid var(--y);padding-left:16px;margin-top:18px}
+#play .secondLook p{margin:0 0 12px}
+#backups input{font:400 16px/1.4 var(--sans);max-width:100%}
+#backups input::file-selector-button,#backups button{background:#f7f1e2;border:0;color:#0a251c;padding:11px 16px;border-radius:6px;min-height:46px;font:600 17px var(--sans);cursor:pointer}
+#backups label{display:block;font-weight:600;margin:16px 0 6px}
+#backups button{margin:10px 12px 0 0}
+#backups button:first-of-type{background:var(--y)}
+#backups #backupMessage{color:var(--y);font-weight:600}
+.scope{display:grid;grid-template-columns:1.25fr 1fr;gap:8px 14px}
+.scope label{font:600 16px/1.4 var(--sans)}
+.scope select{display:block;background:#f7f1e2;color:#0c2319;font:400 17px var(--sans);border-radius:5px;padding:8px 10px;min-height:46px;width:100%;margin-top:4px;border:0}
+select:focus-visible,input:focus-visible{outline:3px solid #8fb6ff;outline-offset:3px}
+#shelf .snav{gap:2px 14px;margin:6px 0}
+#shelf .snav button,#shelf .linkish{min-height:44px}
+#matches{color:var(--y);font-weight:600}
+#list .rowname small{display:block;font:400 15px/1.35 var(--sans);color:#cadfd1;margin-top:3px}
+#list .rowname{overflow-wrap:anywhere}
+@media(max-width:620px){#play .seatView figure{grid-template-columns:1fr}}
+@media(max-width:455px){.scope{grid-template-columns:1fr}#finderHelp{font-size:15px}#shelf .snav{gap:0 12px}}
+@media(max-width:320px){.ring .chair{min-width:30px;padding:4px 2px;font-size:14px}.ring .chair small{font-size:13px}}
 </style><link rel="alternate" type="application/rss+xml" title="Atheist Adam" href="/feed.xml"><link rel="stylesheet" href="/improvements.css?v=1"><script defer src="/improvements.js?v=1"></script></head><body class="poker"><a class="skip" href="#content">Skip to content</a><header class="mast"><div class="bound mast-in"><a class="wordmark" href="index.html" aria-label="Atheist Adam home">ATHEIST <i>ADAM</i></a><nav id="navigation" aria-label="Main"><a href="replies.html">Replies</a><a href="quotes.html">Quotes</a><a href="memes.html">Memes</a><a href="read.html">Articles</a><a aria-current="page" href="poker.html">Poker</a><a href="start.html">Start here</a></nav><a class="follow aa-nav-digest" href="/round-up.html" aria-label="Get the round-up">Round-up</a><button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header><main id="content"><header class="ph"><picture><img id="adamPhoto" src="img/poker.webp" width="1536" height="1024" fetchpriority="high" alt="Adam Jones at the poker table in his blue T-shirt."></picture>
 <div class="t">
 <div class="tag">Australian pub poker &nbsp; · &nbsp; 18+ &nbsp; · &nbsp; Free</div>
@@ -350,6 +383,9 @@ body:has(#sharePanel[open]){overflow:hidden}
 <div id="strip" aria-hidden="true"></div>
 <h2 class="up" id="t" tabindex="-1"></h2>
 <div id="where"></div>
+<details class="seatView" id="seatView"><summary>Where am I sitting?</summary>
+<figure><div id="seatMap" class="ring" role="img"></div><figcaption id="seatKey"></figcaption></figure>
+</details>
 <div class="cards" id="cards"></div>
 <p id="set"></p><p class="q" id="q"></p>
 <details id="clue" hidden><summary>New to poker?</summary><p id="tip"></p></details>
@@ -393,14 +429,28 @@ body:has(#sharePanel[open]){overflow:hidden}
 <dt>Side pots</dt><dd>Once someone is all-in, any extra chips the other players match go into a separate pot. Only players who contributed to it and stayed in can win it. Work out what you can win in each pot separately. An unmatched bet comes back to you.</dd>
 <dt>The bubble</dt><dd>When one more player has to go before everyone left collects, you’re on the money bubble. A satellite awards entries to another tournament. Identical tickets are worth the same, however many chips you finish with.</dd>
 </dl></details>
-<p class="savehint" id="sessionWarning" hidden>Practice and challenges start fresh on reload. Your main results stay separate.</p><p class="savehint" id="savehint">Main game progress stays in this browser. Clearing site data removes it.</p>
+<details class="gl" id="backups" hidden><summary>Back up or restore my game</summary>
+<p>Save your first picks and place in the main game as a small JSON file. Practice and challenges stay out of it. Your file stays on your device.</p>
+<button type="button" id="saveGame">Download progress</button>
+<label for="loadGame">Restore from a Drunk Bouncer file</label>
+<input type="file" accept=".json,application/json" id="loadGame" aria-describedby="mergeHelp">
+<p id="mergeHelp">Check the file first, then choose whether to add the missing hands. Existing picks always win. An empty game will also take you back to your saved hand.</p>
+<p id="backupMessage" role="status"></p>
+<div id="backupOptions" hidden><button type="button" id="mergeGame">Add missing hands</button><button type="button" id="cancelMerge">Cancel</button></div>
+</details>
+<p class="savehint" id="sessionWarning" hidden>Practice and challenges start fresh on reload. Your main results stay separate.</p><p class="savehint" id="savehint" role="status">Main game progress stays in this browser. Clearing site data removes it.</p>
 </div></section>
 <dialog id="shelf" aria-labelledby="shelfTitle">
 <div class="shead"><h2 id="shelfTitle">Find a hand</h2><button id="done" type="button" aria-label="Close hand finder">×</button></div>
 <div id="sbody"><div id="stats"></div>
 <label for="filter" class="vh">Hand number, title or topic</label>
 <input id="filter" type="search" placeholder="Hand number, title or topic" autocomplete="off" maxlength="90">
-<div class="snav"><button id="allRounds" aria-pressed="true">Rounds</button><button id="unseen" aria-pressed="false">Unplayed</button><button id="different" aria-pressed="false">Review</button></div>
+<div class="scope">
+<label>Topic<select id="skill"><option value="">All topics</option><option value="position">Position</option><option value="short">Short stacks</option><option value="payout">Tournament decisions</option></select></label>
+<label>Difficulty<select id="difficulty" aria-describedby="finderHelp"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div>
+<p id="finderHelp">Suggested levels by lesson, from opening hands to multi-street decisions and prize pressure.</p>
+<div class="snav"><button id="allRounds" aria-pressed="true">Rounds</button><button id="unseen" aria-pressed="false">Unplayed</button><button id="playedHands" aria-pressed="false">Played</button><button id="different" aria-pressed="false">Review differences</button><button id="resetFilters" class="linkish" type="button">Clear filters</button></div>
+<div id="matches" role="status"></div>
 <div id="list"></div></div></dialog>
 <dialog id="sharePanel" aria-labelledby="shareTitle">
 <div class="shead"><h2 id="shareTitle">Share your result</h2><button type="button" id="closeShare" aria-label="Close sharing">×</button></div>
@@ -1064,13 +1114,24 @@ const stats=(list,a)=>{
 };
 const metric=s=>[s.nread?s.agree+'/'+s.nread+' agreed':'',s.nfact?s.fact+'/'+s.nfact+' solved':''].filter(Boolean).join(' · ');
 let i=0,answers={},mode='rounds',session=null,report=null,cardToken=0,revision=false,reviewQueue=null,tryAnswer=null;
-let savedIndex=0;
+let savedIndex=0,storedGame=null;
 const book=()=>session?session.p:answers;
 function unavailable(){$('savehint').textContent='Saving is off here. Progress lasts until you close or reload this page.'}
 function save(){
- try{localStorage.setItem(key,JSON.stringify({i:savedIndex,p:answers,review:reviewQueue}))}catch{unavailable()}
+ try{
+  const current=localStorage.getItem(key);
+  // Moving to another hand is harmless. Never replace a different set of saved picks.
+  if(current!==storedGame&&(current===null||JSON.stringify(JSON.parse(current)?.p||{})!==JSON.stringify(JSON.parse(storedGame)?.p||{}))){
+   $('savehint').textContent='The saved game changed in another tab. This tab has stopped saving. Download your progress here before reloading, then restore the file to add any missing picks.';
+   return
+  }
+  const next=JSON.stringify({i:savedIndex,p:answers,review:reviewQueue});
+  localStorage.setItem(key,next);storedGame=next
+ }catch{unavailable()}
 }
-function readStore(k){try{return JSON.parse(localStorage.getItem(k))}catch{unavailable();return null}}
+function readStore(k){
+ try{const raw=localStorage.getItem(k);if(k===key)storedGame=raw;return JSON.parse(raw)}catch{unavailable();return null}
+}
 function loadProgress(){
  for(const k of [key,'drunkBouncer.500.v2','drunkBouncer.500.v1','drunkBouncer']){
   const st=readStore(k);
@@ -1100,6 +1161,55 @@ function row(name,cards){
   k.append(make('i','',S[c[1]][0]));d.append(k)
  }return d
 }
+// Suggested teaching sequence by round, with the introductory puzzles separated.
+function difficulty(n){
+ const r=group(n)+1;
+ if(r===1)return [14,17,18].includes(n+1)?'Advanced':n<8||n===9?'Beginner':'Intermediate';
+ if([2,3,4,5,24].includes(r))return 'Beginner';
+ return [8,10,12,13,18,19,20,21,23,25].includes(r)?'Advanced':'Intermediate'
+}
+function matchesTopic(n,k){
+ if(!k)return true;
+ const r=group(n)+1;
+ if(k==='position')return [3,5,6,22].includes(r)||[1,2,3,8,19,20].includes(n+1);
+ if(k==='short')return H[n].bb<=20;
+ if(k==='payout')return H[n].topic==='survival'||r===20||r===21;
+ return k===H[n].topic
+}
+// Only show opponents’ stacks when the scenario places that stack at a specific seat.
+const knownStacks={
+ 9:{BB:5},14:{BB:15},17:{BTN:20,SB:5},18:{BTN:4.5,BB:21.5},20:{'D/S':10},
+ 384:{SB:35,BB:0.5},385:{SB:25,BB:25},386:{BTN:9},
+ 387:{BTN:1,HJ:35},390:{BTN:55},391:{CO:12},392:{BTN:18,BB:7},393:{BTN:3},
+ 394:{SB:70,BB:1.5},401:{SB:60},404:{BB:12,BTN:50},
+ 405:{BTN:14},407:{CO:50},408:{BTN:7,SB:6},409:{BB:28},411:{SB:4},
+ 412:{BTN:1,SB:45,BB:26},413:{SB:20,BB:4},415:{BTN:2,SB:60},
+ 483:{BTN:1,BB:32},493:{BTN:1,BB:32}
+};
+const tableSizes={44:5,382:6,383:7,384:5,386:8,387:9,388:6,389:6,390:7,392:5,393:6,394:5,396:6,397:6,398:5,399:7,400:5,421:6,422:4,423:5,424:3,425:3,426:6,483:3,493:3};
+const seatNames={BTN:'Button',SB:'Small blind',BB:'Big blind',UTG:'Under the gun','+1':'After under the gun',MP:'Middle position',LJ:'Lojack',HJ:'Hijack',CO:'Cut-off','D/S':'Button and small blind'};
+function drawSeats(h){
+ const id=h.id,explicit=Number(h.seat.match(/(\d+) seats/)?.[1]),partial=[381,385,391,395].includes(id);
+ const count=explicit||tableSizes[id]||(id>=401&&id<=420?Number(({Three:3,Four:4,Five:5})[h.set.split(' ')[0]]):id>=427&&id<=440?2:0);
+ const pos=h.seat.split(' · ')[0],seat=pos==='Early'?'UTG':pos==='Middle'?([43,52,92,345,349,360].includes(id)?'LJ':'MP'):count===2&&pos.startsWith('Button')?'D/S':Object.keys(seatNames).find(k=>seatNames[k]===pos);
+ const late={4:['CO'],5:['HJ','CO'],6:['UTG','HJ','CO'],7:['UTG','LJ','HJ','CO'],8:['UTG','MP','LJ','HJ','CO'],9:['UTG','+1','MP','LJ','HJ','CO']};
+ const ring=count===2?['D/S','BB']:['BTN','SB','BB',...(partial?(seat==='CO'||knownStacks[id]?.CO!=null?['CO']:[]):late[count||9]||[])];
+ if(id===44)ring[3]='UTG';
+ const known=knownStacks[id]||{},map=$('seatMap'),key=$('seatKey');
+ const desc=[],centre=make('div','stack','Your stack');
+ centre.append(make('b','',h.bb+' BB'),make('span','',seatNames[seat]));
+ map.replaceChildren(centre);
+ ring.forEach((k,j)=>{
+  const angle=(j-ring.indexOf(seat))*2*Math.PI/ring.length;
+  const chip=make('div','chair'+(k===seat?' mine':''),k);
+  chip.style.left=(50-40*Math.sin(angle))+'%';chip.style.top=(50+40*Math.cos(angle))+'%';
+  if(k===seat||known[k]!=null)chip.append(make('small','',k===seat?'You':known[k]+' BB'));
+  map.append(chip);desc.push(seatNames[k]+(k===seat?' (you, '+h.bb+' BB)':known[k]!=null?' ('+known[k]+' BB)':''))
+ });
+ map.setAttribute('aria-label','Clockwise from the button. '+desc.join(', ')+'.');
+ key.replaceChildren(make('strong','',(partial?'Selected seats':count?count+' seats':'9 seats assumed')+' · '+difficulty(id-1)+' · '+topics[h.topic][0]));
+ key.append(document.createTextNode((count===2?'D/S is the button and small blind. It acts first before the flop and last afterwards.':'Clockwise from the button (BTN) come the small blind (SB) and big blind (BB).')+' '+(partial?'The full table size isn’t given. ':seat==='LJ'?'The lojack (LJ) is the middle seat with five players behind. ':pos==='Middle'?'Middle position is illustrative. ':'')+'Stacks are in big blinds at the start of this street. Only identified stacks are shown. Seats include players who’ve folded.'))
+}
 function header(){
  const r=group(i), list=session?session.ids:section(r), pos=list.indexOf(i),tot=stats(list,book());
  $('round').textContent=session?(session.kind==='practice'?'Practice only':'Mate’s challenge'):'Round '+(r+1)+' of 25';
@@ -1124,15 +1234,17 @@ function go(n,review=false,within=false,focus=true){
  show(focus)
 }
 function goRound(r){if(complete(r))showReport(section(r),answers,'main');else go(firstNew(r*20))}
-function reviewFrom(n){
- reviewQueue=[...nums.slice(n+1),...nums.slice(0,n)].filter(x=>differs(x));go(n,true)
+function reviewFrom(n,ids){
+ const at=ids.indexOf(n);
+ reviewQueue=[...ids.slice(at+1),...ids.slice(0,at)];go(n,true)
 }
-function endReview(){reviewQueue=null;save();show(false);openShelf('different')}
+function endReview(){reviewQueue=null;save();show(false);openShelf('different',false,true)}
 function show(focus=true){
  const h=H[i], a=book(), street=({0:'Before the flop',3:'Flop',4:'Turn',5:'River'})[h.bd.length];
  $('desk').hidden=false;$('outcome').hidden=true;$('outcome').replaceChildren();
  $('t').textContent=h.t;$('where').textContent='#'+h.id+' · '+h.seat+' · '+h.bb+' BB · '+street;
  $('cards').replaceChildren(row('My cards',h.me));if(h.bd.length)$('cards').append(row('On the table',h.bd));
+ drawSeats(h);
  $('set').textContent=h.set;$('q').textContent=h.q;
  $('clue').hidden=!h.tip;$('clue').open=h.id===1&&!has(i,a);
  $('tip').textContent=h.tip||'';
@@ -1179,6 +1291,18 @@ function reveal(){
  const verdict=h.fact?(same?'Correct.':'You chose “'+a+'”. Let’s check it.'):(same?'Same here.':'You chose “'+a+'”. I’d play it differently.');
  box.append(make('div','slipLabel',revision?'Practice · First pick kept':h.fact?'Puzzle · Check the answer':'Judgement call · My move'),make('p','verdict',verdict),make('strong','',h.a),make('p','',h.why));
  if(h.p)box.append(make('p','pun',h.p));
+ if(!h.fact){
+  const note=make('details','secondLook');
+  const contrast={
+   1:'A raise to 500 is the usual option if the players behind you stop inflating every pot. The eights that turn up later tell you nothing about the price you faced.',
+   2:'Try 900 if the weaker aces will pay it. Hand 490 changes the caller, and hand 500 changes the price again.',
+   3:'A small bet has a case if a king won’t pay 15 but will call three. How often would the larger bet have to get called to earn more?',
+   490:'If weaker aces fold to 900 but still call 750, the smaller size keeps paying hands in. Compare hand 2.',
+   500:'If the new players start folding their weaker aces to 1,200, reconsider the smaller opens in hands 2 and 490.'
+  }[h.id];
+  note.append(make('summary','','When could another move make sense?'),make('p','',contrast||topics[h.topic][1]),make('p','','Change one assumption and try another move. Different judgement calls count as disagreements, not missed puzzles.'));
+  box.append(note)
+ }
  for(const b of $('opt').children){
   b.disabled=true;
   if(b.textContent===h.a)b.className='me';else if(b.textContent===a)b.className='you';
@@ -1211,26 +1335,33 @@ const buildHay=()=>H.map((h,n)=>normal([h.t,h.seat,rounds[group(n)],topics[h.top
 let hay;
 function list(){
  hay??=buildHay();
- const q=normal($('filter').value),ids=q.match(/^(?:hand\s*|#)?(\d+)$/),rows=[];
- for(const [tab,id] of [['rounds','allRounds'],['unseen','unseen'],['different','different']])$(id).setAttribute('aria-pressed',String(mode===tab));
- if(mode==='rounds'&&!q){
+ const q=normal($('filter').value),ids=q.match(/^(?:hand\s*|#)?(\d+)$/),rows=[],selected=[],skill=$('skill').value,level=$('difficulty').value;
+ const filtered=!!(q||skill||level);
+ for(const [tab,id] of [['rounds','allRounds'],['unseen','unseen'],['played','playedHands'],['different','different']])$(id).setAttribute('aria-pressed',String(mode===tab));
+ $('allRounds').textContent=filtered?'All':'Rounds';
+ if(mode==='rounds'&&!filtered){
   rounds.forEach((name,j)=>{
    const done=played(section(j),answers).length;
    rows.push(rowButton((j*20+1)+'–'+(j*20+20),name,done===20?'Result ›':done+'/20',j===group(i),()=>goRound(j)))
   })
  }else{
   nums.forEach(n=>{
-   if(mode==='unseen'&&has(n)||mode==='different'&&!differs(n))return;
+   if(mode==='unseen'&&has(n)||mode==='played'&&!has(n)||mode==='different'&&!differs(n))return;
+   if(!matchesTopic(n,skill)||level&&difficulty(n)!==level)return;
    if(ids?n+1!==Number(ids[1]):q&&!q.split(/\s+/).every(w=>hay[n].includes(w)))return;
    const note=!has(n)?'Play':H[n].fact?(differs(n)?'Missed':'Solved'):(differs(n)?'Differ':'Agree');
-   rows.push(rowButton('#'+(n+1),H[n].t,note,n===i,()=>mode==='different'?reviewFrom(n):go(n)))
+   selected.push(n);
+   const b=rowButton('#'+(n+1),H[n].t,note,n===i,()=>mode==='different'?reviewFrom(n,selected):go(n));
+   b.querySelector('.rowname').append(make('small','',difficulty(n)+' · '+topics[H[n].topic][0]));
+   rows.push(b)
   })
  }
- if(!rows.length)rows.push(make('p','',q?'No match here. Try a hand number from 1 to 500.':mode==='different'?'No missed puzzles or different decisions yet.':'All 500 played. Choose a round for your result.'));
+ $('matches').textContent=mode==='rounds'&&!filtered?'25 rounds of 20':rows.length+(rows.length===1?' hand':' hands')+(mode==='different'?' · Missed puzzles and different calls':mode==='played'?' · Review your first choices':'');
+ if(!rows.length)rows.push(make('p','',filtered?'No matches. Clear the filters or try a hand number from 1 to 500.':mode==='different'?'No missed puzzles or different decisions yet.':mode==='played'?'Make your first pick to start a review.':'All 500 played. Choose a round for your result.'));
  $('list').replaceChildren(...rows)
 }
-function openShelf(nextMode='rounds',find=false){
- const k=stats(nums,answers);mode=nextMode;$('filter').value='';
+function openShelf(nextMode='rounds',find=false,keepFilters=false){
+ const k=stats(nums,answers);mode=nextMode;if(!keepFilters)clearFilters();
  $('stats').textContent=k.total+' of 500 played'+(k.total?' · '+metric(k):'');
  list();$('shelf').showModal();$('sbody').scrollTop=0;
  (find?$('filter'):$('done')).focus({preventScroll:true})
@@ -1469,7 +1600,54 @@ $('done').onclick=closeShelf;
 $('picker').onclick=()=>openShelf();$('topics').onclick=()=>openShelf();$('browse').onclick=()=>openShelf('rounds',true);
 $('filter').oninput=list;
 $('filter').onkeydown=e=>{if(e.key==='Enter'&&$('list').querySelectorAll('button').length===1)$('list').firstChild.click()};
-for(const [id,value] of [['allRounds','rounds'],['different','different'],['unseen','unseen']])$(id).onclick=()=>{mode=value;$('filter').value='';list()};
+for(const [id,value] of [['allRounds','rounds'],['different','different'],['playedHands','played'],['unseen','unseen']])$(id).onclick=()=>{mode=value;list()};
+function clearFilters(){for(const id of ['filter','skill','difficulty'])$(id).value=''}
+for(const [id,[label]] of Object.entries(topics))$('skill').add(new Option(label,id));
+$('skill').onchange=$('difficulty').onchange=list;
+$('resetFilters').onclick=()=>{clearFilters();mode='rounds';list()};
+$('backups').hidden=false;
+let pendingBackup=null,readingFile=0;
+function resetBackup(msg){
+ pendingBackup=null;readingFile++;$('loadGame').value='';$('backupOptions').hidden=true;$('backupMessage').textContent=msg
+}
+$('saveGame').onclick=()=>{
+ try{
+  const data=JSON.stringify({format:key,i:savedIndex,p:answers});
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  const a=make('a');a.href=url;a.download='Drunk-Bouncer-'+Object.keys(answers).length+'-hands.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('backupMessage').textContent='Download requested. Check your downloads before clearing this browser.'
+ }catch{$('backupMessage').textContent='Couldn’t download here. Try opening this page directly in your browser.'}
+};
+$('loadGame').onchange=async e=>{
+ const file=e.target.files[0],ticket=++readingFile;
+ pendingBackup=null;$('backupOptions').hidden=true;$('backupMessage').textContent='';
+ if(!file)return;
+ try{
+  if(file.size>100000)throw Error();
+  const data=JSON.parse(await file.text());
+  if(ticket!==readingFile)return;
+  if(data?.format!==key||!valid(data.i)||!data.p||typeof data.p!=='object'||Array.isArray(data.p))throw Error();
+  const incoming=Object.keys(data.p);
+  if(incoming.length>H.length||incoming.some(k=>String(+k)!==k||!has(+k,data.p)))throw Error();
+  const fresh=incoming.filter(k=>!has(+k)).length;
+  if(!fresh&&Object.keys(answers).length)return resetBackup('No missing hands to add. Your current picks are unchanged.');
+  pendingBackup=data;
+  $('backupMessage').textContent='File checked. '+fresh+' new, '+(incoming.length-fresh)+' already played. '+(Object.keys(answers).length?'Your current place and picks stay.':'Resume at hand '+(data.i+1)+'.');
+  $('backupOptions').hidden=false
+ }catch{if(ticket===readingFile)resetBackup('This isn’t a valid backup for this version. Your game is unchanged.')}
+};
+$('cancelMerge').onclick=()=>resetBackup('Cancelled. Your game is unchanged.');
+$('mergeGame').onclick=()=>{
+ if(!pendingBackup)return;
+ if(session){resetBackup('Finish practice or the challenge first, then select your file again.');return}
+ const empty=!Object.keys(answers).length;
+ let added=0;
+ for(const n of nums)if(!has(n)&&has(n,pendingBackup.p)){answers[n]=pendingBackup.p[n];added++}
+ const resume=pendingBackup.i;resetBackup('Restored '+added+' first '+(added===1?'pick':'picks')+'.');
+ if(empty)go(resume,false,false,false);
+ else {save();if(!report){revision=false;tryAnswer=null;show(false)}}
+};
 $('prev').onclick=()=>go(i-1);
 $('skip').onclick=()=>i===H.length-1?openShelf():go(i+1);
 $('retry').textContent='Try again for practice';
