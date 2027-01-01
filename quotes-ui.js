@@ -91,7 +91,7 @@
     }
     const copyText=button('Copy quote','q-soft','copy',()=>copy(text,'Quote',status));
     const copyLink=button('Copy link','q-soft','link',()=>copy(url,'Link',status));
-    target.replaceChildren();
+    target.replaceChildren();const options=node('details','q-span'),summary=node('summary','q-soft','Share & download ▾'),inner=node('div','q-actions');summary.style.width='100%';summary.style.cursor='pointer';inner.style.marginTop='10px';options.append(summary,inner);target.append(options);target=inner;
     if(native)target.append(share);
     else{download.className='solid';target.append(download)}
     target.append(fb,threads,bluesky,copyText,copyLink);
@@ -184,7 +184,7 @@
     else (again||close).focus({preventScroll:true});
     dlg.scrollTop=0;
   }
-  const detail=$('.q-detail');
+  const detail=$('.q-detail');if(detail){const actions=$('.q-actions',detail),replyLink=$('.q-reply-link',detail);if(actions&&replyLink){actions.before(replyLink);if(replyLink.pathname.endsWith('/changed-my-mind.html'))replyLink.hash='long';}}
   const disposeDetail=detail && controls($('.q-actions',detail),detail.dataset.card,$('.q-words',detail).textContent);
   window.addEventListener('pagehide',e=>{
     if(e.persisted)return;
