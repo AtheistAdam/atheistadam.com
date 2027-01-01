@@ -261,7 +261,7 @@ const invite=$('#survey-share');if(invite)invite.hidden=false;
   'inflation-falling-prices':'causes inflation',
   'first-cause-to-my-god':'creator created universe'
  };
- const skip=new Set('a an all am and any are as at be been before being but by can cant could did do does dont for from had has have he her here his how i if im in into is isnt it its just like me more most my no not of on or our out should so some than that the their them then there these they this to up us was we were what when where which who why will with would you your really tell about explain please real true must get give affect possible need without'.split(' '));
+ const skip=new Set('a an all am and any are as at be been before being but by can cant could did do does dont for from had has have he her here his how i if im in into is isnt it its just like me more most my no not of on or our out should so some than that the their them then there these they this to up us was we were what when where which who why will with would you your really tell about explain please real true must get gets give affect possible need without'.split(' '));
  function tokens(s){
   return new Set(norm(s).replace(/artificial intelligence/g,'ai').split(/\s+/).filter(w=>w&&!skip.has(w)).map(w=>
    w.replace(/^(morals?|morality|ethics?)$/,'moral').replace(/^evol(ved?|ving|ution)$/,'evolution')
@@ -317,6 +317,8 @@ const invite=$('#survey-share');if(invite)invite.hidden=false;
   if(!x){msg.textContent='No close match in the reply library.';row(link('Search the sourced guide','/receipts.html'),' · ',link('Suggest a claim','/contact.html'),' · ',link('Browse replies','/replies.html'));return}
   msg.textContent='Closest published claim';
   const path='/'+x.url;
+  if(q.has('wallet'))row(link('Join the $400 wallet debate','/start.html#wallet','aa-secondary'));
+  
   row(link(x.title,path));
   const brief=el('p');brief.setAttribute('aria-live','polite');box.append(brief);
   row(link('Read the full argument',path,'aa-secondary'));
@@ -324,6 +326,10 @@ const invite=$('#survey-share');if(invite)invite.hidden=false;
   if(!sources.length)row('Reasoning exercise · No external source listed.');
   for(const [label,url] of sources)row(link(label,url));
   if(rest.length){row('Other possible matches');for(const r of rest.slice(0,2))row(link(r.title,'/'+r.url))}
+  const prep=el('button','aa-secondary','Copy debate brief for an AI');
+  prep.type='button';
+  prep.dataset.aaCopy=['Help me test this claim. Give the strongest fair objection, a concise reply and what evidence would change the conclusion. Check the original sources before using them. Clearly flag any you cannot open. Separate facts from interpretation. End with a two-post draft under 280 characters per post. Include the article link. Never publish or send anything.',x.title,x.text,root+x.url,...sources.map(a=>a[1])].join('\n\n');
+  row(prep);
   challenge(x,n);
   try{
    if(x.brief){brief.textContent=x.brief;return}const r=await fetch(path,{mode:'same-origin'});
@@ -426,6 +432,11 @@ const invite=$('#survey-share');if(invite)invite.hidden=false;
  });
  render();
  const footer=$('.aa-footer-links');
+ if($('#readers')){
+  const option=link('Help measure visits · optional','/privacy.html#counts');
+  option.style.cssText='font-size:16px;color:var(--yellow);display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px';
+  $('#readers div').append(option);
+ }
  if(footer){
   footer.append(link('Reader survey','/start.html#survey'),link('Visitor counts · opt in or out','/privacy.html#counts'));
  }
