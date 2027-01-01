@@ -217,6 +217,7 @@
   const vars=new URL(location.href).searchParams;
   const curated=["005", "004", "015", "021", "024", "026", "027", "032", "035", "038", "043", "045", "048", "050", "054", "057", "063", "067", "068", "074", "075", "085", "088", "101", "104", "110", "121", "126", "132", "138", "149", "164", "165", "170", "184", "195", "197", "202", "210", "214", "223", "236", "237", "248", "260", "282", "286", "303", "354", "480"];
   const topOnly=vars.get("pick")==="top";
+  const scopeLink=$('.aa-quote-choices a:nth-child('+(topOnly?1:2)+')');if(scopeLink){scopeLink.setAttribute('aria-current','page');scopeLink.style.background='#f4d322';scopeLink.style.color='#171717';scopeLink.style.borderColor='#f4d322';}
   if(topOnly){data.sort((a,b)=>curated.indexOf(a.n)-curated.indexOf(b.n));for(const q of data)grid.append(q.el);}
   const preset=vars.get('topic');
   if(data.some(x=>x.cat===preset))topic.value=preset;
