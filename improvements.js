@@ -89,7 +89,16 @@ function archiveMatches(data, query, kind = '') {
     matchTerms([x.title, x.topic, x.kind, x.id || '', x.text || ''].join(' '), terms))
     .sort((a,b) => Number(b.kind !== 'Quote') - Number(a.kind !== 'Quote'));
 }
-const homeField = $('.find-now #words');
+const fresh=[
+ {kind:'Discovery',topic:'Science',title:'The birthday bet in 60 seconds',url:'discoveries.html#minute',text:'probability birthdays short film watch science'},
+ {kind:'Page',topic:'Debate',title:'Who gets the wallet?',url:'start.html#wallet',text:'at the pub faith morals atheist believer ethics money debate'},
+ {kind:'Page',topic:'Probability',title:'Try the birthday calculator',url:'start.html#birthdays',text:'probability odds maths interactive experiment'},
+ {kind:'Page',topic:'Feedback',title:'What would you like to see next?',url:'start.html#survey',text:'reader survey poll'},
+ {kind:'Page',topic:'Scepticism',title:'Ask the archive',url:'start.html#ask',text:'questions replies evidence'},
+ {kind:'Page',topic:'Newsletter',title:'The Weekly Round',url:'round-up.html',text:'subscribe email updates'},
+ {kind:'Page',topic:'Religion',title:'500 witnesses to the resurrection?',url:'round-up-2027-01-01.html',text:'Paul Jesus Corinthians'},
+ ];
+ const homeField = $('.find-now #words');
 if (homeField && $('#archive-hits') && $('#archive-status') && $('#archive-all')) {
   const list = $('#archive-hits'), report = $('#archive-status'), more = $('#archive-all');
   const limit = 3;
@@ -114,7 +123,7 @@ if (homeField && $('#archive-hits') && $('#archive-status') && $('#archive-all')
       try {
         const data = await load();
         if (current !== revision) return;
-        const hits = archiveMatches(data, query);
+        const hits = archiveMatches([...data,...fresh], query);
         const n = hits.length;
         report.textContent = n === 0 ? 'No matches. Try fewer words.' :
           n > limit ? 'Showing ' + limit + ' of ' + n + ' results' :
@@ -155,15 +164,7 @@ if (homeField && $('#archive-hits') && $('#archive-status') && $('#archive-all')
 const search=$('#aa-search-form');
 if(search){const field=$('#aa-query'),type=$('#aa-type'),list=$('#aa-results'),report=$('#aa-search-status'),more=$('#aa-more-results');const params=new URL(location.href).searchParams;field.value=params.get('q')||'';if(all('option',type).some(o=>o.value===params.get('type')))type.value=params.get('type');let found=[],limit=24,request=0;
  function render(){list.replaceChildren(...found.slice(0,limit).map(result));report.textContent=found.length?Math.min(limit,found.length)+' of '+found.length+' results':'No matches. Try a shorter search.';more.hidden=found.length<=limit}
- async function find(){let n=++request;limit=24;const query=field.value;const kind=type.value;report.textContent='Searching…';try{let data=await load();if(n!==request)return;const fresh=[
- {kind:'Discovery',topic:'Science',title:'The birthday bet in 60 seconds',url:'discoveries.html#minute',text:'probability birthdays short film watch science'},
- {kind:'Page',topic:'Debate',title:'Who gets the wallet?',url:'start.html#wallet',text:'at the pub faith morals atheist believer ethics money debate'},
- {kind:'Page',topic:'Probability',title:'Try the birthday calculator',url:'start.html#birthdays',text:'probability odds maths interactive experiment'},
- {kind:'Page',topic:'Feedback',title:'What would you like to see next?',url:'start.html#survey',text:'reader survey poll'},
- {kind:'Page',topic:'Scepticism',title:'Ask the archive',url:'start.html#ask',text:'questions replies evidence'},
- {kind:'Page',topic:'Newsletter',title:'The Weekly Round',url:'round-up.html',text:'subscribe email updates'},
- {kind:'Page',topic:'Religion',title:'500 witnesses to the resurrection?',url:'round-up-2027-01-01.html',text:'Paul Jesus Corinthians'},
- ];
+ async function find(){let n=++request;limit=24;const query=field.value;const kind=type.value;report.textContent='Searching…';try{let data=await load();if(n!==request)return;
  found=archiveMatches([...data,...fresh],query,kind);render();let url=new URL(location.href);for(const[k,v]of [['q',query],['type',kind]]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k)}history.replaceState(null,'',url)}catch{if(n!==request)return;list.replaceChildren();more.hidden=true;report.textContent='The search index could not load. Browse the main sections using the menu.'}}
  search.addEventListener('submit',e=>{e.preventDefault();find()});type.addEventListener('change',find);more.onclick=()=>{limit+=24;render()};find();}
 const epoch=Date.UTC(2027,0,1),dayMs=86400000;
