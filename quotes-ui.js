@@ -68,6 +68,10 @@
     download.download=filename;
     const fb=link('Share on Facebook','q-soft','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'fb');
     fb.target='_blank';fb.rel='noopener noreferrer';
+    const shareText=encodeURIComponent(text.trim()+'\n\n'+url);
+    const threads=link('Share on Threads','q-soft','https://www.threads.com/intent/post?text='+shareText,'send');
+    const bluesky=link('Share on Bluesky','q-soft','https://bsky.app/intent/compose?text='+shareText,'send');
+    for(const action of [threads,bluesky]){action.target='_blank';action.rel='noopener noreferrer'}
     const native=typeof navigator.share==='function';
     // Keep the native sheet on the original click, even when file preparation is slow.
     let payload={title,url};
@@ -96,7 +100,7 @@
     target.replaceChildren();
     if(native)target.append(share);
     else{download.className='solid';target.append(download)}
-    target.append(fb,copyText,copyLink);
+    target.append(fb,threads,bluesky,copyText,copyLink);
     if(native){download.classList.add('q-span');target.append(download)}
     const formats=node('div','q-format-row q-span');
     const help=node('p','q-note','Other image sizes');formats.append(help);
