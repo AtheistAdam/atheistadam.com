@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atheistadam.com/sitemap.xml

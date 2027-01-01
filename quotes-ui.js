@@ -7,7 +7,7 @@
     if(txt)el.textContent=txt;
     return el;
   };
-  const replies={"changed-my-mind":{"n":"005","t":"I’m a bit hazy on the etiquette here. How long am I supposed to stay wrong?"},"everyone-shared-it":{"n":"038","t":"Ten thousand people sharing the same screenshot is still one screenshot."},"muslim-neighbours":{"n":"071","t":"“Would you live next door to a Muslim?” Yep. We can disagree about God and still get a couch up the stairs together."},"climate-always-changed":{"n":"104","t":"“The climate has always changed.” Bushfires predate matches. We still investigate how this one started."},"one-nation":{"n":"137","t":"“One Nation says what we’re all thinking.” I expect a bit more from a doctor than “Christ, that looks sore.”"},"housing":{"n":"170","t":"Migration adds demand. The bloke next to you at the rental inspection didn’t set the intake."},"going-to-hell":{"n":"203","t":"“Believe in God or you’ll go to hell.” A threat might get me to say I believe. Bit of a risk if God can read minds."},"trump-tariffs":{"n":"236","t":"“Other countries pay Trump’s tariffs.” The importer pays US Customs. The interesting bit is who gets stuck with the cost."},"plant-food":{"n":"269","t":"“CO₂ is plant food. More is better.” Try telling a gum tree that’s short of phosphorus to make do with extra CO₂."},"do-your-own-research":{"n":"302","t":"“Do your own research.” Send me the best evidence you found. I’d hate to waste both our time arguing with the worst."},"war-crimes":{"n":"335","t":"Who started the war matters. It doesn’t turn a family at the dinner table into a military target."},"free-speech":{"n":"368","t":"“Whatever happened to free speech?” You had a go. I had a go. I thought it was going beautifully."},"atheism-and-faith":{"n":"401","t":"“Atheism takes just as much faith.” I don’t need to know who did it to sit on a jury and say the case hasn’t been proved."},"cold-today":{"n":"434","t":"“So much for global warming. I’m freezing.” A day of jumper weather in January doesn’t cancel the Australian summer."},"morals-without-god":{"n":"467","t":"“Without God, what stops you stealing?” I’d give you your wallet back for the same reason you would. It’s yours."}};
+  const replies={"changed-my-mind":{"n":"005","t":"I’m a bit hazy on the etiquette here. How long am I supposed to stay wrong?"},"everyone-shared-it":{"n":"038","t":"Ten thousand people sharing the same screenshot is still one screenshot."},"muslim-neighbours":{"n":"071","t":"“Would you live next door to a Muslim?” Yep. We can disagree about God and still get a couch up the stairs together."},"climate-always-changed":{"n":"104","t":"“The climate has always changed.” Bushfires predate matches. We still investigate how this one started."},"one-nation":{"n":"137","t":"“One Nation says what we’re all thinking.” I expect a bit more from a doctor than “Christ, that looks sore.”"},"housing":{"n":"170","t":"Migration adds demand. The bloke next to you at the rental inspection didn’t set the intake."},"going-to-hell":{"n":"203","t":"“Believe or burn.” I could say I believe. Reckon we’ll fool him?"},"trump-tariffs":{"n":"236","t":"“China pays the tariff.” Then why does US Customs send the bill to the American importer?"},"plant-food":{"n":"269","t":"“CO₂ is plant food.” So’s fertiliser. Read the bit on the bag about how much to use."},"do-your-own-research":{"n":"302","t":"“Do your own research.” Send me the best evidence you found. I’d hate to waste both our time arguing with the worst."},"war-crimes":{"n":"335","t":"Who started the war matters. It doesn’t turn a family at the dinner table into a military target."},"free-speech":{"n":"368","t":"“Whatever happened to free speech?” You had a go. I had a go. I thought it was going beautifully."},"atheism-and-faith":{"n":"401","t":"“Atheism takes just as much faith.” I don’t need to know who did it to sit on a jury and say the case hasn’t been proved."},"cold-today":{"n":"434","t":"“Global warming? I’m freezing.” I’d give it till lunchtime before you sell the fridge."},"morals-without-god":{"n":"467","t":"“Without God, what stops you stealing?” I’d give you your wallet back for the same reason you would. It’s yours."}};
   const root='https://atheistadam.com/';
   const paths={copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>',
     link:'<path d="M9 15l6-6M8 11l-3 3a4.25 4.25 0 0 0 6 6l3-3M16 13l3-3a4.25 4.25 0 0 0-6-6l-3 3"/>',
@@ -29,7 +29,7 @@
     const el=node('a',cls,label);el.href=url;decorate(el,kind);return el;
   }
   const publicURL=n=>root+'q/'+n+'.html';
-  const localImage=n=>($('.q-detail')?'../':'')+'cards/'+n+'.jpg';
+  const localImage=n=>($('.q-detail')?'../':'')+'cards/'+n+'.jpg?v=20270101';
   function portrait(n,alt=''){
     const image=node('img');image.alt=alt;image.width=1080;image.height=1350;
     image.src=localImage(n);return image;
@@ -45,10 +45,20 @@
     if(done){status.textContent=label+' copied.';active?.focus({preventScroll:true})}
     else status.prepend('Selected. Use your device’s Copy command.');
   }
+  let artLoader;
+  function loadArt(){
+    if(window.AAQuoteArt)return Promise.resolve(window.AAQuoteArt);
+    if(!artLoader)artLoader=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src='/quote-art.js?v=2';
+      script.onload=()=>window.AAQuoteArt?resolve(window.AAQuoteArt):reject(Error('Card maker unavailable'));
+      script.onerror=()=>{script.remove();reject(Error('Card maker unavailable'))};document.head.append(script);
+    }).catch(e=>{artLoader=null;throw e});
+    return artLoader;
+  }
   function controls(target,n,text){
     const status=node('div','q-status');status.setAttribute('role','status');
     const url=publicURL(n),img=localImage(n),filename='atheist-adam-'+n+'.jpg',title='Atheist Adam · #'+n;
-    const download=link('Download image','q-soft',img,'save');
+    const download=link('Download portrait','q-soft',img,'save');
     download.download=filename;
     const fb=link('Share on Facebook','q-soft','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'fb');
     fb.target='_blank';fb.rel='noopener noreferrer';
@@ -87,7 +97,18 @@
     else{download.className='solid';target.append(download)}
     target.append(fb,copyText,copyLink);
     if(native){download.classList.add('q-span');target.append(download)}
-    target.append(status);
+    const formats=node('div','q-format-row q-span');
+    const help=node('p','q-note','Other image sizes');formats.append(help);
+    for(const [format,label] of [['square','Download square'],['landscape','Download landscape']]){
+      const b=button(label,'q-soft','save',async()=>{
+        if(b.disabled)return;b.disabled=true;status.textContent='Preparing '+format+' image…';
+        try{const art=await loadArt();await art.download(n,text,format);status.textContent='Download started.'}
+        catch{status.textContent='Could not make that image. Download the portrait instead.'}
+        finally{b.disabled=false}
+      });
+      formats.append(b);
+    }
+    target.append(formats,status);
   }
   let dlg;
   function openCard(n,text,reroll){
@@ -145,6 +166,9 @@
   const step=12;
   let limit=step, matches=data,shown=[],lastRandom;
   const vars=new URL(location.href).searchParams;
+  const curated=["005", "004", "015", "021", "024", "026", "027", "032", "035", "038", "043", "045", "048", "050", "054", "057", "063", "067", "068", "074", "075", "085", "088", "101", "104", "110", "121", "126", "132", "138", "149", "164", "165", "170", "184", "195", "197", "202", "210", "214", "223", "236", "237", "248", "260", "282", "286", "303", "354", "480"];
+  const topOnly=vars.get("pick")==="top";
+  if(topOnly){data.sort((a,b)=>curated.indexOf(a.n)-curated.indexOf(b.n));for(const q of data)grid.append(q.el);}
   const preset=vars.get('topic');
   if(data.some(x=>x.cat===preset))topic.value=preset;
   search.value=vars.get('find')||'';
@@ -174,7 +198,7 @@
     if(!append){
       const q=search.value.trim(),digits=q.match(/^#(\d{1,3})$/);
       const tokens=plain(q).split(/\s+/).filter(Boolean);
-      matches=data.filter(x=>(!topic.value||topic.value===x.cat) &&
+      matches=data.filter(x=>(!topOnly||curated.includes(x.n)) && (!topic.value||topic.value===x.cat) &&
         (digits?Number(x.n)===Number(digits[1]):tokens.every(t=>x.key.includes(t))));
       for(const c of shown)c.el.hidden=true;
     }
