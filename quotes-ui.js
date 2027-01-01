@@ -49,17 +49,11 @@
   function loadArt(){
     if(window.AAQuoteArt)return Promise.resolve(window.AAQuoteArt);
     if(!artLoader)artLoader=new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.src='/quote-art.js?v=05a';
-      script.onload=()=>window.AAQuoteArt?resolve(window.AAQuoteArt):reject(Error('Card maker unavailable'));
+      const script=document.createElement('script');script.src='/quote-art.js?v=6';
+      script.onload=()=>window.AAQuoteArt?.renderBlob?resolve(window.AAQuoteArt):reject(Error('Card maker unavailable'));
       script.onerror=()=>{script.remove();reject(Error('Card maker unavailable'))};document.head.append(script);
     }).catch(e=>{artLoader=null;throw e});
     return artLoader;
-  }
-  let previewUrl,previewNode;
-  function clearPreview(){
-    if(previewUrl)URL.revokeObjectURL(previewUrl);
-    previewNode?.remove();
-    previewNode=previewUrl=undefined;
   }
   function controls(target,n,text){
     const status=node('div','q-status');status.setAttribute('role','status');
@@ -104,50 +98,79 @@
     if(native){download.classList.add('q-span');target.append(download)}
     const formats=node('div','q-format-row q-span');
     const help=node('p','q-note','Other image sizes');formats.append(help);
+    // Keep a real link for browsers that ignore programmatic downloads.
+    // Each open set of controls owns at most one URL for each format.
+    const previews=new Map();
+    let revision=0;
+    function release(format){
+      const old=previews.get(format);
+      if(!old)return;
+      old.remove();
+      URL.revokeObjectURL(old.href);
+      previews.delete(format);
+    }
+    function dispose(){
+      ++revision;
+      for(const format of previews.keys())release(format);
+      status.replaceChildren();
+    }
     for(const [format,label] of [['square','Download square'],['landscape','Download landscape']]){
       const b=button(label,'q-soft','save',async()=>{
-        if(b.disabled)return;
-        const buttons=[...formats.querySelectorAll('button')];
-        buttons.forEach(x=>x.disabled=true);clearPreview();
-        status.textContent='Preparing '+format+' image…';
+        if(b.disabled)return;b.disabled=true;status.textContent='Preparing '+format+' image…';
+        const version=revision;
         try{
-          const art=await loadArt(),blob=await art.download(n,text,format);
-          if(!target.isConnected || target.closest('dialog:not([open])'))return;
-          status.textContent='Download requested.';
-          if(blob){
-            clearPreview();
-            previewUrl=URL.createObjectURL(blob);
-            previewNode=link('Open '+format+' image','q-soft q-span',previewUrl);
-            previewNode.target='_blank';previewNode.rel='noopener noreferrer';
-            status.textContent='If the download didn’t start, open the image and save it.';
-            formats.append(previewNode);
-          }
+          const art=await loadArt();
+          if(version!==revision)return;
+          const file=await art.renderBlob(n,text,format);
+          if(version!==revision || !target.isConnected)return;
+          const dialog=target.closest('dialog');
+          if(dialog && !dialog.open)return;
+          const open=node('a','q-soft q-span','Open '+format+' image');
+          open.setAttribute('aria-label','Open '+format+' image for quote #'+n+' in a new tab');
+          open.target='_blank';
+          open.rel='noopener noreferrer';
+          release(format);
+          open.href=URL.createObjectURL(file);
+          previews.set(format,open);
+          formats.append(open);
+          status.textContent='Image ready. If it didn’t download, open the '+format+' image to save it.';
+          const save=link('','',open.href);
+          save.download='atheist-adam-'+n+'-'+format+'.jpg';
+          save.hidden=true;
+          target.append(save);
+          try{save.click()}catch{}finally{save.remove()}
         }
-        catch{status.textContent='Could not make that image. Download the portrait instead.'}
-        finally{buttons.forEach(x=>x.disabled=false)}
+        catch{if(version===revision)status.textContent='Could not make that image. Download the portrait instead.'}
+        finally{b.disabled=false}
       });
       formats.append(b);
     }
     target.append(formats,status);
+    return dispose;
   }
-  let dlg;
+  let dlg,disposeDialog;
   function openCard(n,text,reroll){
     if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal){
       location.assign('q/'+n+'.html');return;
     }
-    clearPreview();
     if(!dlg){
       dlg=node('dialog','q-dialog');dlg.setAttribute('aria-labelledby','q-dialog-title');
       document.body.append(dlg);
       dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-      dlg.addEventListener('close',()=>{clearPreview();document.documentElement.classList.remove('q-modal')});
+      dlg.addEventListener('close',()=>{
+        if(dlg.open)return;
+        disposeDialog?.();
+        disposeDialog=null;
+        document.documentElement.classList.remove('q-modal');
+      });
     }
+    disposeDialog?.();
     const wrap=node('div','q-pop');
     const close=button('','q-x','close',()=>dlg.close());close.setAttribute('aria-label','Close quote');
     const imgLink=link('','q-photo',localImage(n));imgLink.append(portrait(n,text));
     const col=node('div','q-side');
     const title=node('h2','q-pop-title','Quote #'+n);title.id='q-dialog-title';
-    const acts=node('div','q-actions');controls(acts,n,text);
+    const acts=node('div','q-actions');disposeDialog=controls(acts,n,text);
     const bottom=node('div','q-popfoot');
     bottom.append(link('Open quote page →','q-view','q/'+n+'.html'));
     let again;
@@ -162,7 +185,12 @@
     dlg.scrollTop=0;
   }
   const detail=$('.q-detail');
-  if(detail)controls($('.q-actions',detail),detail.dataset.card,$('.q-words',detail).textContent);
+  const disposeDetail=detail && controls($('.q-actions',detail),detail.dataset.card,$('.q-words',detail).textContent);
+  window.addEventListener('pagehide',e=>{
+    if(e.persisted)return;
+    disposeDetail?.();
+    disposeDialog?.();
+  });
   const reply=$('body.reply .argument');
   if(reply){
     const slug=$('link[rel=canonical]').href.split('/').pop().replace(/\.html$/,'');
